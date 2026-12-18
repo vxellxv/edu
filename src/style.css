@@ -1657,3 +1657,47 @@ html:has(.editor-modal-backdrop){overflow:hidden}
     background-size:100% 100% !important;
   }
 }
+
+
+/* Capaian pembelajaran, laporan, dan pengelolaan notifikasi */
+.objective-modal-backdrop{z-index:1600}
+.objective-editor-modal{width:min(620px,calc(100vw - 32px));max-height:min(90vh,820px)}
+.objective-outcome-fields{grid-template-columns:minmax(0,1fr)}
+.objective-outcome-fields textarea{min-height:150px}
+.objectives-section-heading{flex-direction:row;align-items:center}
+.objectives-section-heading>div{margin-right:auto}
+.objective-outcomes-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}
+.objective-outcome-card{display:flex;align-items:flex-start;gap:13px;min-width:0;padding:17px;border:1px solid #e9e3f2;border-radius:17px;background:linear-gradient(145deg,#fff,#fcfaff);box-shadow:0 7px 22px #493d7008}
+.objective-outcome-card .objective-number{display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px}
+.objective-outcome-card .objective-item-copy{flex:1;min-width:0}
+.objective-outcome-card .objective-item-copy p{overflow-wrap:anywhere}
+.objective-outcome-card .objective-actions{display:flex;flex-direction:column}
+.report-overview{display:flex;align-items:center;gap:15px;padding:20px 22px;border:1px solid #e9e2f5;border-radius:18px;background:linear-gradient(110deg,#f4f0ff,#fff 65%,#fff9ed)}
+.report-overview-icon{display:grid;place-items:center;flex:0 0 48px;width:48px;height:48px;border-radius:15px;background:#fff;color:#7864c6;box-shadow:0 5px 16px #493d7010}
+.report-overview>div:nth-child(2){min-width:0;flex:1}
+.report-overview h3{margin:3px 0 4px;color:#4c4168;font-size:18px}
+.report-overview p{margin:0;color:#827b91;font-size:12px;line-height:1.5}
+.report-student-count{display:inline-flex;align-items:center;gap:7px;padding:8px 11px;border:1px solid #e8e1f5;border-radius:30px;background:#fff;color:#6e6092;font-size:11px;font-weight:800;white-space:nowrap}
+.report-toolbar{padding:13px 15px;border:1px solid var(--line);border-radius:14px;background:var(--card,#fff)}
+.nf-report-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px}
+.nf-report{gap:13px;padding:18px!important}
+.nf-report-head{display:flex;align-items:center;gap:11px;min-width:0}
+.nf-report-head>div{display:grid;gap:3px;flex:1;min-width:0}
+.nf-report-head>div>b{font-size:14px;overflow-wrap:anywhere}
+.nf-report-head>div>small{font-size:11px;color:var(--muted,#777)}
+.report-avatar{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:14px;background:#eee9ff;color:#715cc6;font-size:17px;font-weight:900}
+.report-average{display:inline-flex;align-items:center;gap:5px;padding:7px 9px;border-radius:12px;background:#fff5d8;color:#a57a19;font-size:12px;font-weight:900}
+.report-progress-label{display:flex;justify-content:space-between;gap:10px;color:var(--muted,#777);font-size:11px}
+.report-progress-label b{color:#715cc6}
+.report-progress-track{height:8px;overflow:hidden;border-radius:20px;background:#efedf4}
+.report-progress-track i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#8a70dc,#67b6a0);transition:width .2s ease}
+.nf-report .nf-report-metrics{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0}
+.nf-report-metrics>div{display:grid;align-content:start;gap:4px;min-width:0;padding:10px 9px;border-radius:12px;background:#f8f6fc}
+.nf-report-metrics>div>strong{display:block;color:var(--text,#333);font-size:20px;line-height:1.1;overflow-wrap:anywhere}
+.nf-report-metrics>div>strong small{font-size:11px;color:#9690a7}
+.nf-report-metrics>div>span{font-size:9px;line-height:1.35;color:var(--muted,#777)}
+.nf-report-foot{padding-top:10px;border-top:1px solid var(--line);line-height:1.5}
+.nf-notice-actions{display:flex;flex:none;gap:6px}
+.nf-notice-actions .icon-btn{border:1px solid var(--line);background:var(--card,#fff)}
+@media(max-width:700px){.objective-outcomes-grid{grid-template-columns:1fr}.objective-outcome-card{padding:14px}.objective-outcome-card .objective-actions{flex-direction:row}.objectives-section-heading{align-items:center;flex-wrap:wrap}.objectives-section-heading>div{flex:1 1 100%}.report-overview{align-items:flex-start;flex-wrap:wrap;padding:16px}.report-overview>div:nth-child(2){flex:1 1 calc(100% - 65px)}.report-student-count{margin-left:62px}.nf-report .nf-report-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.nf-notice-actions{gap:4px}.nf-notice-actions .icon-btn{width:30px;height:30px}}
+@media(max-width:430px){.objective-editor-modal{width:calc(100vw - 16px);padding:16px!important}.objective-form-footer{align-items:stretch}.objective-form-actions{display:grid;grid-template-columns:1fr 1fr;width:100%}.objective-form-actions>button{width:100%;min-width:0}.report-overview h3{font-size:16px}.nf-report .nf-report-metrics>div{padding:9px 8px}.nf-notice-actions{flex-direction:column}}

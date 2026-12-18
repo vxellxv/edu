@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
+import { createPortal } from 'react-dom'
 import {
   BookOpen, GraduationCap, LayoutDashboard, Target, Video, FileText,
   ClipboardList, Brain, PenLine, ClipboardCheck, MessageCircle, Library,
@@ -72,7 +73,7 @@ function isSafeVideoUrl(rawUrl = '') {
 }
 
 const initialModules = [
-  { id: 1, title: 'Tujuan Pembelajaran', desc: 'Kenali tujuan yang akan kamu capai.', icon: Target, color: 'lavender', type: 'Panduan', count: '4 tujuan' },
+  { id: 1, title: 'Capaian Pembelajaran', desc: 'Kenali capaian yang akan kamu capai.', icon: Target, color: 'lavender', type: 'Panduan', count: '4 capaian' },
   { id: 2, title: 'Materi', desc: 'Baca materi dan temukan hal baru.', icon: BookOpen, color: 'blue', type: 'Bacaan', count: '8 materi' },
   { id: 3, title: 'Video Pembelajaran', desc: 'Belajar lewat video yang seru.', icon: Video, color: 'pink', type: 'Video', count: '5 video' },
   { id: 4, title: 'Pembelajaran', desc: 'Ikuti kegiatan belajar langkah demi langkah.', icon: GraduationCap, color: 'yellow', type: 'Aktivitas', count: '3 kegiatan' },
@@ -143,7 +144,6 @@ function App() {
   const [videoSourceType, setVideoSourceType] = useState('youtube')
   const [videoFile, setVideoFile] = useState(null)
   const [videoSaving, setVideoSaving] = useState(false)
-  const [objectiveSubject, setObjectiveSubject] = useState('Bahasa Indonesia')
   const [objectiveText, setObjectiveText] = useState('')
   const [editingObjectiveId, setEditingObjectiveId] = useState(null)
   const [objectiveSaving, setObjectiveSaving] = useState(false)
@@ -205,6 +205,14 @@ function App() {
   const [notificationRows, setNotificationRows] = useState([])
   const [notificationError, setNotificationError] = useState('')
   const [notificationRefresh, setNotificationRefresh] = useState(0)
+  const [notificationSeenAt, setNotificationSeenAt] = useState(() => Date.now())
+  useEffect(() => {
+    if (!currentUserId) return
+    const key = 'eduspace-notifications-seen:' + currentUserId
+    let seenAt = Number(localStorage.getItem(key))
+    if (!seenAt) { seenAt = Date.now(); localStorage.setItem(key, String(seenAt)) }
+    setNotificationSeenAt(seenAt)
+  }, [currentUserId])
   const [creatorProfile, setCreatorProfile] = useState({ display_name: 'Tim EduSpace', bio: 'EduSpace dikembangkan sebagai ruang belajar digital yang menyenangkan, interaktif, dan mudah diakses oleh seluruh siswa.', avatar_url: '' })
   const [creatorDraft, setCreatorDraft] = useState({ display_name: 'Tim EduSpace', bio: 'EduSpace dikembangkan sebagai ruang belajar digital yang menyenangkan, interaktif, dan mudah diakses oleh seluruh siswa.', avatar_url: '' })
   const [creatorAvatarFile, setCreatorAvatarFile] = useState(null)
@@ -243,6 +251,18 @@ function App() {
       window.removeEventListener('focus', loadNotifications)
     }
   }, [loggedIn, currentUserId, notificationRefresh])
+  useEffect(() => {
+    if (!loggedIn || !currentUserId) return
+    let mounted = true
+    const refreshAssignments = async () => {
+      const { data, error } = await supabase.from('assignments').select('*').order('created_at', { ascending: false })
+      if (mounted && !error) setAssignments(data || [])
+    }
+    refreshAssignments()
+    const timer = window.setInterval(refreshAssignments, 15000)
+    window.addEventListener('focus', refreshAssignments)
+    return () => { mounted = false; window.clearInterval(timer); window.removeEventListener('focus', refreshAssignments) }
+  }, [loggedIn, currentUserId])
   const notificationItems = useMemo(() => {
     const items = []
     const add = (id, title, detail, date, page) => items.push({ id: String(id), title, detail, date: date || new Date().toISOString(), page, activity: true })
@@ -263,7 +283,7 @@ function App() {
         persisted: true
       }))
     }
-    return items.sort((a,b) => new Date(b.date) - new Date(a.date)).slice(0, 30)
+    return items.sort((a,b) => (Date.parse(b.date) || 0) - (Date.parse(a.date) || 0) || String(b.id).localeCompare(String(a.id))).slice(0, 30)
   }, [role, reflections, assignmentSubmissions, lkpdSubmissions, adminAttempts, materials, videoLessons, assignments, currentUserId, attempts, notificationRows])
 
   async function openNotification(item) {
@@ -278,7 +298,13 @@ function App() {
     setNotificationOpen(false)
     setActive(item.page)
   }
-  const unreadNotificationCount = notificationItems.filter(item => role === 'admin' ? !item.read_at : item.persisted && !item.read_at).length
+  const unreadNotificationCount = notificationItems.filter(item => item.persisted ? !item.read_at : item.activity && (Date.parse(item.date) || 0) > notificationSeenAt).length
+  function openNotificationCenter() {
+    const seenAt = Date.now()
+    setNotificationSeenAt(seenAt)
+    if (currentUserId) localStorage.setItem('eduspace-notifications-seen:' + currentUserId, String(seenAt))
+    setNotificationOpen(true)
+  }
 
   function pushAppHistory(extra = {}) {
     const snapshot = {
@@ -495,7 +521,7 @@ function App() {
   const nav = [
     { section: 'MENU UTAMA' },
     { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
-    { id: 'tujuan', label: 'Tujuan Pembelajaran', icon: Target },
+    { id: 'tujuan', label: 'Capaian Pembelajaran', icon: Target },
     { id: 'materi', label: 'Materi', icon: BookOpen },
     { id: 'video', label: 'Video Pembelajaran', icon: Video },
     { id: 'pembelajaran', label: 'Pembelajaran', icon: GraduationCap },
@@ -586,51 +612,26 @@ function App() {
 
   async function saveObjective(e) {
     e.preventDefault()
-    const subject = objectiveSubject.trim()
     const objective = objectiveText.trim()
-    if (!subject || !objective) return
+    if (!objective) return
     setObjectiveSaving(true)
-    const payload = { subject, objective }
+    const payload = { subject: 'Bahasa Indonesia', objective }
     const result = editingObjectiveId
       ? await supabase.from('learning_objectives').update(payload).eq('id', editingObjectiveId).select().single()
       : await supabase.from('learning_objectives').insert({ ...payload, created_by: currentUserId }).select().single()
     setObjectiveSaving(false)
-    if (result.error) {
-      setNotice(`Gagal menyimpan tujuan pembelajaran: ${result.error.message}. Pastikan migrasi V18 sudah dijalankan.`)
-      return
-    }
-    setObjectives(current => editingObjectiveId
-      ? current.map(item => item.id === editingObjectiveId ? result.data : item)
-      : [...current, result.data].sort((a,b) => a.subject.localeCompare(b.subject, 'id') || a.created_at.localeCompare(b.created_at)))
-    setObjectiveText('')
-    setEditingObjectiveId(null)
-    setObjectiveView('menu')
-    setSelectedObjectiveSubject('')
-    setNotice(editingObjectiveId ? 'Tujuan pembelajaran berhasil diperbarui.' : 'Tujuan pembelajaran berhasil ditambahkan.')
+    if (result.error) { setNotice('Gagal menyimpan capaian pembelajaran: ' + result.error.message + '. Pastikan migrasi V18 sudah dijalankan.'); return }
+    setObjectives(current => editingObjectiveId ? current.map(item => item.id === editingObjectiveId ? result.data : item) : [...current, result.data].sort((a,b) => new Date(a.created_at || 0) - new Date(b.created_at || 0)))
+    setObjectiveText(''); setEditingObjectiveId(null); setObjectiveView('menu')
+    setNotice(editingObjectiveId ? 'Capaian pembelajaran berhasil diperbarui.' : 'Capaian pembelajaran berhasil ditambahkan.')
   }
-
-  function editObjective(item) {
-    setEditingObjectiveId(item.id)
-    setObjectiveSubject(item.subject)
-    setObjectiveText(item.objective)
-  }
-
-  function cancelObjectiveEdit() {
-    setEditingObjectiveId(null)
-    setObjectiveText('')
-    setObjectiveSubject('Bahasa Indonesia')
-  }
-
+  function startObjectiveEditor(item = null) { setEditingObjectiveId(item?.id || null); setObjectiveText(item?.objective || ''); setObjectiveView('form') }
+  function closeObjectiveEditor() { setObjectiveView('menu'); setEditingObjectiveId(null); setObjectiveText('') }
   async function deleteObjective(item) {
-    if (!window.confirm(`Hapus tujuan pembelajaran "${item.objective}"?`)) return
+    if (!window.confirm('Hapus capaian pembelajaran "' + item.objective + '"?')) return
     const { error } = await supabase.from('learning_objectives').delete().eq('id', item.id)
-    if (error) {
-      setNotice(`Gagal menghapus tujuan pembelajaran: ${error.message}`)
-      return
-    }
-    setObjectives(current => current.filter(row => row.id !== item.id))
-    if (editingObjectiveId === item.id) cancelObjectiveEdit()
-    setNotice('Tujuan pembelajaran berhasil dihapus.')
+    if (error) { setNotice('Gagal menghapus capaian pembelajaran: ' + error.message); return }
+    setObjectives(current => current.filter(row => row.id !== item.id)); setNotice('Capaian pembelajaran berhasil dihapus.')
   }
 
   async function addMaterial(e) {
@@ -1121,7 +1122,7 @@ function App() {
       const attempt = attempts.find(a => String(a.quiz_id) === String(q.id))
       return <article className="quiz-card" key={q.id}><div className="quiz-card-icon"><Brain/></div><div className="quiz-card-info"><span className="tag purple">{q.subject}</span><b>{q.title}</b><p>{q.description || 'Latihan untuk mengasah pemahamanmu.'}</p><small>{q.questions?.length || 0} soal</small></div>{attempt?<button type="button" className="quiz-done quiz-done-button" onClick={()=>setStudentSubmissionModal({type:'Latihan soal',title:q.title,date:attempt.submitted_at,score:attempt.final_score ?? attempt.score,feedback:attempt.feedback,questions:q.questions || [],answers:attempt.answers || []})}><b>Nilai {attempt.final_score ?? attempt.score}</b><small>{attempt.final_score==null?'Nilai otomatis · esai bisa menyusul':'Nilai akhir'}</small>{attempt.feedback&&<small className="quiz-feedback">Komentar: {attempt.feedback}</small>}<span>✓ Sudah dikerjakan · Lihat jawaban</span></button>:<button className="primary-btn" onClick={()=>{pushAppHistory({ subview: 'quiz', quizId: q.id, selectedQuiz: q });setSelectedQuiz(q);setAnswers({})}}>Mulai latihan <ArrowRight size={15}/></button>}{isAdmin&&<div className="quiz-admin-actions"><button className="outline-btn" onClick={()=>loadAdminAttempts(q.id)}><Users size={14}/>{expandedResultsQuizId===q.id?'Tutup hasil':'Hasil siswa'}</button><button className="icon-btn" title="Edit latihan" onClick={()=>editQuiz(q)}><Pencil size={16}/></button><button className="icon-btn danger" title="Hapus latihan" onClick={()=>deleteQuiz(q)}><Trash2 size={16}/></button></div>}</article>
     }
-    if (['pembelajaran','evaluasi','pustaka','laporan','notifikasi'].includes(active)) return <NextFeatures active={active} isAdmin={isAdmin} currentUserId={currentUserId} userName={userName} sourceMaterials={materials} materialEditorOpen={modal} onAddMaterial={subject=>openMaterialEditor(null,'Pembelajaran',subject)} onNotice={setNotice} onNotificationsUpdated={()=>setNotificationRefresh(value=>value+1)} />
+    if (['pembelajaran','evaluasi','pustaka','laporan','notifikasi'].includes(active)) return <NextFeatures active={active} isAdmin={isAdmin} currentUserId={currentUserId} userName={userName} sourceMaterials={materials} sourceAssignments={assignments} sourceAssignmentSubmissions={assignmentSubmissions} materialEditorOpen={modal} onAddMaterial={subject=>openMaterialEditor(null,'Pembelajaran',subject)} onNotice={setNotice} onNotificationsUpdated={()=>setNotificationRefresh(value=>value+1)} />
     const pendingStudentQuizzes = quizzes.filter(q => !attempts.some(a => String(a.quiz_id) === String(q.id)))
     const completedStudentQuizzes = quizzes.filter(q => attempts.some(a => String(a.quiz_id) === String(q.id)))
     const visibleAdminQuizzes = quizzes.filter(q => !adminSelectedSubject || (q.subject || 'Umum') === adminSelectedSubject)
@@ -1254,22 +1255,21 @@ function App() {
       </section>
     }
     if (active === 'tujuan') {
-      const groupedObjectives = objectives.reduce((groups, item) => {
-        const subject = item.subject || 'Umum'
-        if (!groups[subject]) groups[subject] = []
-        groups[subject].push(item)
-        return groups
-      }, {})
-      const subjectNames = Object.keys(groupedObjectives).sort((a,b) => a.localeCompare(b, 'id'))
-      const totalObjectives = objectives.length
-      const visibleSubjects = selectedObjectiveSubject ? [selectedObjectiveSubject] : subjectNames
+      const orderedObjectives = [...objectives].sort((a,b) => new Date(a.created_at || 0) - new Date(b.created_at || 0))
+      const objectiveModal = objectiveView === 'form' && isAdmin ? createPortal(
+        <div className="editor-modal-backdrop objective-modal-backdrop" onMouseDown={e => { if (e.target === e.currentTarget) closeObjectiveEditor() }}>
+          <form className="objective-form form-card editor-modal objective-editor-modal" role="dialog" aria-modal="true" aria-label={editingObjectiveId ? 'Edit capaian pembelajaran' : 'Tambah capaian pembelajaran'} onSubmit={saveObjective} onMouseDown={e => e.stopPropagation()}>
+            <div className="content-editor-hero"><div className="content-editor-icon"><Target size={23}/></div><div><span className="eyebrow">PENGELOLAAN PEMBELAJARAN</span><h3>{editingObjectiveId ? 'Edit capaian pembelajaran' : 'Tambah capaian pembelajaran'}</h3><p>Tuliskan kemampuan yang diharapkan dikuasai siswa.</p></div><button type="button" className="icon-btn" aria-label="Tutup" onClick={closeObjectiveEditor}><X/></button></div>
+            <div className="objective-form-fields objective-outcome-fields"><div className="objective-text-field"><label className="field-label" htmlFor="objective-text">Capaian pembelajaran</label><textarea id="objective-text" rows="4" value={objectiveText} onChange={e => setObjectiveText(e.target.value)} placeholder="Contoh: Siswa mampu memahami dan menyusun teks deskripsi..." maxLength={1000} required/></div></div>
+            <div className="objective-form-footer"><span className="muted small">Gunakan kalimat yang jelas dan mudah dipahami.</span><div className="objective-form-actions"><button type="button" className="outline-btn" onClick={closeObjectiveEditor}>Batal</button><button className="primary-btn" type="submit" disabled={objectiveSaving}>{objectiveSaving ? 'Menyimpan...' : editingObjectiveId ? 'Simpan perubahan' : 'Simpan capaian'} <Save size={15}/></button></div></div>
+          </form>
+        </div>, document.body
+      ) : null
       return <section className="content-panel objectives-page">
-        <div className="objectives-hero"><div className="objectives-hero-copy"><span className="eyebrow">PETA CAPAIAN BELAJAR</span><h2>Tujuan pembelajaran <span className="menu-title-icon"><Target size={23}/></span></h2><p>{isAdmin ? 'Pilih menu untuk mengelola tujuan atau jelajahi target berdasarkan mata pelajaran.' : 'Pilih mata pelajaran untuk melihat kemampuan yang akan kamu capai.'}</p><div className="objectives-hero-meta"><span><BookOpen size={15}/> {subjectNames.length} mata pelajaran</span><span><Target size={15}/> {totalObjectives} tujuan belajar</span></div></div><div className="objectives-hero-art"><div className="objectives-orbit orbit-one"/><div className="objectives-orbit orbit-two"/><div className="objectives-target"><Target size={48}/></div><Sparkles className="objectives-spark spark-one" size={20}/><Star className="objectives-spark spark-two" size={16}/></div></div>
-        {objectiveView === 'form' && isAdmin ? <div className="editor-modal-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)closeAppSubView(()=>{setObjectiveView('menu');cancelObjectiveEdit()})}}><form className="objective-form form-card editor-modal objective-editor-modal" role="dialog" aria-modal="true" aria-label={editingObjectiveId?'Edit tujuan pembelajaran':'Tambah tujuan pembelajaran'} onSubmit={saveObjective} onMouseDown={e=>e.stopPropagation()}><div className="content-editor-hero"><div className="content-editor-icon"><Target size={23}/></div><div><span className="eyebrow">PENGELOLAAN PEMBELAJARAN</span><h3>{editingObjectiveId ? 'Perbarui tujuan pembelajaran' : 'Tambah tujuan pembelajaran'}</h3><p>Tentukan mata pelajaran dan tuliskan target yang ingin dicapai siswa.</p></div><button type="button" className="icon-btn" aria-label="Tutup" onClick={()=>closeAppSubView(()=>{setObjectiveView('menu');cancelObjectiveEdit()})}><X/></button></div><div className="objective-form-fields"><div><label className="field-label">Mata pelajaran</label><input value={objectiveSubject} onChange={e=>setObjectiveSubject(e.target.value)} placeholder="Contoh: Bahasa Indonesia" maxLength={100} required/></div><div className="objective-text-field"><label className="field-label">Tujuan pembelajaran</label><textarea rows="3" value={objectiveText} onChange={e=>setObjectiveText(e.target.value)} placeholder="Tuliskan kemampuan yang diharapkan dikuasai siswa..." maxLength={1000} required/></div></div><div className="objective-form-footer"><span className="muted small">Gunakan kalimat yang jelas dan mudah dipahami.</span><div className="objective-form-actions"><button type="button" className="outline-btn" onClick={()=>closeAppSubView(()=>{setObjectiveView('menu');cancelObjectiveEdit()})}>Batal</button><button className="primary-btn" type="submit" disabled={objectiveSaving}>{objectiveSaving ? 'Menyimpan...' : editingObjectiveId ? 'Simpan perubahan' : 'Simpan tujuan'} <Plus size={15}/></button></div></div></form></div> : objectiveView === 'subject' && selectedObjectiveSubject ? <><button className="plain-link" onClick={()=>closeAppSubView(()=>{setObjectiveView('menu');setSelectedObjectiveSubject('')})}>← Kembali ke daftar mata pelajaran</button><div className="objectives-section-heading"><div><span className="eyebrow">MATA PELAJARAN</span><h3>{selectedObjectiveSubject}</h3></div><span className="objectives-total-pill">{(groupedObjectives[selectedObjectiveSubject]||[]).length} tujuan</span></div><div className="objective-groups">{(groupedObjectives[selectedObjectiveSubject]||[]).map((item,index)=><article className="objective-item" key={item.id}><span className="objective-number">{String(index+1).padStart(2,'0')}</span><div className="objective-item-copy"><span className="objective-item-label">TARGET PEMBELAJARAN</span><p>{item.objective}</p></div>{isAdmin&&<div className="objective-actions"><button className="icon-btn" title="Edit tujuan" onClick={()=>{pushAppHistory({subview:'objective-form',objectiveView:'form'});editObjective(item);setObjectiveView('form')}}><Pencil size={15}/></button><button className="icon-btn danger" title="Hapus tujuan" onClick={()=>deleteObjective(item)}><Trash2 size={15}/></button></div>}</article>)}</div></> : <>
-          {isAdmin && <div className="objective-menu-actions"><button className="objective-menu-action" onClick={()=>{pushAppHistory({subview:'objective-form',objectiveView:'form'});setEditingObjectiveId(null);setObjectiveText('');setObjectiveSubject('Bahasa Indonesia');setObjectiveView('form')}}><span className="objective-menu-action-icon"><Plus/></span><span><b>Tambah tujuan</b><small>Buat target pembelajaran baru</small></span><ChevronRight/></button><div className="objective-menu-note"><Target size={18}/><span><b>Kelola tujuan per mata pelajaran</b><small>Pilih salah satu mata pelajaran untuk melihat, mengubah, atau menghapus target.</small></span></div></div>}
-          <div className="objectives-section-heading"><div><span className="eyebrow">JELAJAHI MATERI BERDASARKAN MAPEL</span><h3>Pilih mata pelajaran</h3></div><span className="objectives-total-pill">{totalObjectives} tujuan tersedia</span></div>
-          <div className="objective-subject-menu">{subjectNames.map((subject,index)=><button className="objective-subject-tile" key={subject} onClick={()=>{pushAppHistory({subview:'objective-subject',objectiveView:'subject',selectedObjectiveSubject:subject});setSelectedObjectiveSubject(subject);setObjectiveView('subject')}}><span className="objective-subject-icon"><BookOpen size={21}/></span><span className="objective-subject-tile-copy"><small>MATA PELAJARAN {String(index+1).padStart(2,'0')}</small><b>{subject}</b><em>{groupedObjectives[subject].length} tujuan pembelajaran</em></span><ChevronRight/></button>)}{subjectNames.length===0&&<div className="objectives-empty"><span><Target size={30}/></span><b>Belum ada tujuan pembelajaran</b><p>{isAdmin?'Tambahkan tujuan pertama melalui menu di atas.':'Guru belum menambahkan tujuan pembelajaran.'}</p></div>}</div>
-        </>}
+        <div className="objectives-hero"><div className="objectives-hero-copy"><span className="eyebrow">PETA CAPAIAN BELAJAR</span><h2>Capaian Pembelajaran <span className="menu-title-icon"><Target size={23}/></span></h2><p>{isAdmin ? 'Kelola kemampuan yang akan dicapai siswa selama pembelajaran.' : 'Lihat kemampuan yang akan kamu capai selama belajar.'}</p><div className="objectives-hero-meta"><span><Target size={15}/> {orderedObjectives.length} capaian tersedia</span></div></div><div className="objectives-hero-art"><div className="objectives-orbit orbit-one"/><div className="objectives-orbit orbit-two"/><div className="objectives-target"><Target size={48}/></div><Sparkles className="objectives-spark spark-one" size={20}/><Star className="objectives-spark spark-two" size={16}/></div></div>
+        <div className="objectives-section-heading"><div><span className="eyebrow">TARGET PEMBELAJARAN</span><h3>Daftar capaian</h3></div><span className="objectives-total-pill">{orderedObjectives.length} capaian</span>{isAdmin&&<button className="primary-btn" type="button" onClick={() => startObjectiveEditor()}><Plus size={16}/> Tambah capaian</button>}</div>
+        {orderedObjectives.length ? <div className="objective-outcomes-grid">{orderedObjectives.map((item,index)=><article className="objective-outcome-card" key={item.id}><span className="objective-number">{String(index+1).padStart(2,'0')}</span><div className="objective-item-copy"><span className="objective-item-label">CAPAIAN PEMBELAJARAN</span><p>{item.objective}</p></div>{isAdmin&&<div className="objective-actions"><button type="button" className="icon-btn" title="Edit capaian" aria-label="Edit capaian" onClick={() => startObjectiveEditor(item)}><Pencil size={15}/></button><button type="button" className="icon-btn danger" title="Hapus capaian" aria-label="Hapus capaian" onClick={() => deleteObjective(item)}><Trash2 size={15}/></button></div>}</article>)}</div> : <div className="objectives-empty"><span><Target size={30}/></span><b>Belum ada capaian pembelajaran</b><p>{isAdmin ? 'Tambahkan capaian pertama melalui tombol di atas.' : 'Guru belum menambahkan capaian pembelajaran.'}</p></div>}
+        {objectiveModal}
       </section>
     }
     if (active === 'video') {
@@ -1384,7 +1384,7 @@ function App() {
   return <div className={`app-shell ${fantasyTheme ? 'fantasy-theme' : ''}`}>
     {mobileOpen && <div className="mobile-scrim" onClick={()=>setMobileOpen(false)} />}
     <aside className={`sidebar ${mobileOpen?'open':''}`}><div className="sidebar-brand"><a className="logo" href="#" onClick={e=>{e.preventDefault();choosePage('dashboard')}}><span className="logo-icon"><GraduationCap size={23}/></span><span>edu<span>space</span><small>RUANG BELAJAR SERU</small></span></a><button className="close-menu" onClick={()=>setMobileOpen(false)}><X/></button></div><div className="side-scroll">{nav.map((item,i)=>item.section?<div className="nav-section" key={item.section}>{item.section}</div>:<button key={item.id} className={`nav-item ${active===item.id?'active':''}`} onClick={()=>choosePage(item.id)}><item.icon size={17}/><span>{item.label}</span></button>)}</div><div className="sidebar-bottom"><div className="help-card"><div className="help-spark">✦</div><b>Terus semangat!</b><span>Setiap langkah kecil itu berarti.</span></div><button className="nav-item logout" onClick={logout}><LogOut size={17}/><span>Keluar akun</span></button></div></aside>
-    <main className="main-area"><header className="topbar"><div className="top-left"><button className="hamburger" onClick={()=>setMobileOpen(true)}><Menu/></button><div><span className="breadcrumb">Ruang Belajar</span><b>{activeLabel}</b></div></div><div className="top-actions"><button className={`theme-toggle ${fantasyTheme ? 'selected' : ''}`} onClick={()=>setFantasyTheme(value=>!value)} title="Ganti tema"><Sparkles size={15}/><span>{fantasyTheme ? 'Fantasi aktif' : 'Tema fantasi'}</span></button><button className="notification" aria-label="Buka notifikasi" onClick={()=>setNotificationOpen(true)}><Bell size={18}/>{unreadNotificationCount>0&&<i/>}</button><div className="user-chip"><div className="user-avatar">{(userName || 'S').trim().charAt(0).toUpperCase()}</div><div><b>{userName}</b><small>{isAdmin?'Administrator':'Siswa kelas'}</small></div></div></div></header>
+    <main className="main-area"><header className="topbar"><div className="top-left"><button className="hamburger" onClick={()=>setMobileOpen(true)}><Menu/></button><div><span className="breadcrumb">Ruang Belajar</span><b>{activeLabel}</b></div></div><div className="top-actions"><button className={`theme-toggle ${fantasyTheme ? 'selected' : ''}`} onClick={()=>setFantasyTheme(value=>!value)} title="Ganti tema"><Sparkles size={15}/><span>{fantasyTheme ? 'Fantasi aktif' : 'Tema fantasi'}</span></button><button className="notification" aria-label="Buka notifikasi" onClick={openNotificationCenter}><Bell size={18}/>{unreadNotificationCount>0&&<i/>}</button><div className="user-chip"><div className="user-avatar">{(userName || 'S').trim().charAt(0).toUpperCase()}</div><div><b>{userName}</b><small>{isAdmin?'Administrator':'Siswa kelas'}</small></div></div></div></header>
       <div className={`page-content ${!isAdmin ? 'student-page-content' : ''}`}>{notice&&<div className="notice"><CheckCircle2 size={16}/>{notice}<button onClick={()=>setNotice('')}><X size={14}/></button></div>}{renderContent()}
           {modal&&<div className="editor-modal-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)closeAppSubView(()=>setModal(false))}}><form className="form-card editor-modal material-editor-modal" role="dialog" aria-modal="true" aria-label={editingMaterialId?'Edit konten':'Tambah konten'} onSubmit={addMaterial} onMouseDown={e=>e.stopPropagation()}>
       <div className="content-editor-hero"><div className="content-editor-icon"><FileText size={23}/></div><div><span className="eyebrow">STUDIO KONTEN EDUSPACE</span><h3>{editingMaterialId?'Perbarui konten':'Buat konten pembelajaran'}</h3><p>Atur identitas konten, lalu susun isi yang akan dipelajari siswa.</p></div><button type="button" className="icon-btn" aria-label="Tutup" onClick={()=>closeAppSubView(()=>setModal(false))}><X/></button></div>
@@ -1425,7 +1425,7 @@ function Dashboard({ userName = '', isAdmin = false, materials = [], videoLesson
     <div className="section-title"><div><span className="eyebrow">RINGKASAN HARI INI</span><h2>{isAdmin?'Panel pengelola':'Perjalanan belajarmu'}</h2></div><span className="date-pill">📅 {today}</span></div>
     <div className="stats-grid">{stats.map((s,i)=><div className="stat-card" key={i}><div className={`stat-icon ${s.color}`}><s.icon size={19}/></div><span>{s.label}</span><strong>{s.value}</strong><small>{s.sub}</small></div>)}</div>
     <div className="section-title content-title"><div><span className="eyebrow">{isAdmin?'KELOLA ISI WEBSITE':'MULAI DARI SINI'}</span><h2>{isAdmin?'Konten pembelajaran':'Jelajahi ruang belajar'}</h2></div>{isAdmin&&<button className="outline-btn" onClick={onAdd}><Plus size={16}/> Tambah konten</button>}</div>
-    <div className="module-grid">{initialModules.map((m,i)=>{const countByIndex=[objectives.length,materials.filter(x=>x.category==='Materi').length,videoLessons.length,materials.filter(x=>x.category==='Pembelajaran').length,materials.filter(x=>x.category==='Contoh Teks').length,materials.filter(x=>x.category==='LKPD').length,quizzes.length,assignments.length,materials.filter(x=>x.category==='Evaluasi').length,reflections.filter(x=>x.user_id===currentUserId).length,materials.filter(x=>x.category==='Daftar Pustaka').length,attempts.filter(x=>x.final_score!==null&&x.final_score!==undefined).length+assignmentSubmissions.filter(x=>x.user_id===currentUserId&&x.score!==null&&x.score!==undefined).length];const count=countByIndex[i];return <button className="module-card" key={m.id} onClick={()=>onGo(['tujuan','materi','video','pembelajaran','contoh','lkpd','latihan','tugas','evaluasi','refleksi','pustaka','nilai'][i])}><div className={`module-icon ${m.color}`}><m.icon size={20}/></div><span className="module-count">{count} {i===0?'tujuan':i===2?'video':i===6?'paket':i===7?'tugas':'item'}</span><b>{m.title}</b><p>{m.desc}</p><span className="module-link" aria-hidden="true"><ChevronRight size={15}/></span></button>})}</div>
+    <div className="module-grid">{initialModules.map((m,i)=>{const countByIndex=[objectives.length,materials.filter(x=>x.category==='Materi').length,videoLessons.length,materials.filter(x=>x.category==='Pembelajaran').length,materials.filter(x=>x.category==='Contoh Teks').length,materials.filter(x=>x.category==='LKPD').length,quizzes.length,assignments.length,materials.filter(x=>x.category==='Evaluasi').length,reflections.filter(x=>x.user_id===currentUserId).length,materials.filter(x=>x.category==='Daftar Pustaka').length,attempts.filter(x=>x.final_score!==null&&x.final_score!==undefined).length+assignmentSubmissions.filter(x=>x.user_id===currentUserId&&x.score!==null&&x.score!==undefined).length];const count=countByIndex[i];return <button className="module-card" key={m.id} onClick={()=>onGo(['tujuan','materi','video','pembelajaran','contoh','lkpd','latihan','tugas','evaluasi','refleksi','pustaka','nilai'][i])}><div className={`module-icon ${m.color}`}><m.icon size={20}/></div><span className="module-count">{count} {i===0?'capaian':i===2?'video':i===6?'paket':i===7?'tugas':'item'}</span><b>{m.title}</b><p>{m.desc}</p><span className="module-link" aria-hidden="true"><ChevronRight size={15}/></span></button>})}</div>
     <div className="bottom-grid"><section className="activity-card"><div className="card-heading"><div><span className="eyebrow">REKOMENDASI</span><h3>Aktivitas untukmu</h3></div><button className="plain-link" onClick={()=>onGo('materi')}>Lihat semua <ArrowRight size={14}/></button></div>{tasks.length===0?<div className="empty-state"><BookOpen size={28}/><b>Belum ada aktivitas</b><span>{isAdmin?'Tambahkan konten atau tugas agar aktivitas muncul.':'Aktivitas belajar akan muncul setelah guru menambahkan konten.'}</span></div>:tasks.map((t,i)=><button className="task-row" key={i} onClick={()=>onGo(t.page)}><div className={`task-icon ${t.color}`}><t.icon size={17}/></div><div><b>{t.title}</b><small>{t.type} · {t.time}</small></div><ChevronRight size={17}/></button>)}</section><section className="motivation-card"><div className="motivation-emoji">🏆</div><span className="eyebrow">KATA HARI INI</span><h3>Belajar sedikit demi sedikit, lama-lama menjadi bukit!</h3><p>Jangan takut salah. Setiap usaha adalah kemajuan.</p><div className="dots"><i/><i/><i/></div></section></div>
   </div>
 }
