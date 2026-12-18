@@ -579,13 +579,15 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .video-form-hero h3{font-size:19px;color:#40395e;margin:5px 0 4px}.video-form-hero p{font-size:11px;color:#8d87a3;margin:0;line-height:1.6}
 .video-form-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 18px}.video-form-fields>.field-label,.video-form-fields>label.field-label{margin-top:14px}.video-form-fields input:not([type=file]),.video-form-fields textarea{width:100%;border:1px solid #e8e4f1;border-radius:12px;padding:12px 14px;background:#fff;color:#403b59;font-size:12px}.video-form-fields textarea{resize:vertical;min-height:100px}.video-field-wide{grid-column:1/-1}.video-form-fields>.video-source-options,.video-form-fields>small,.video-form-fields>input[type=file]{grid-column:1/-1}
 .video-form .field-label{margin:14px 0 7px}.video-source-options{margin:8px 0 12px}.video-source-option{min-height:54px;border-radius:13px!important}.video-form input[type=file]{padding:14px!important;border:1.5px dashed #cfc5ee!important;background:#faf9ff!important;color:#69627f!important}.video-form-footer{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:20px;margin-top:20px;border-top:1px solid #efecf5}.video-form-footer .modal-actions{display:flex;gap:9px;flex-shrink:0}.video-form-footer .primary-btn,.video-form-footer .outline-btn{min-height:42px;padding-inline:17px!important}
-.quiz-head-actions .primary-btn{min-height:44px;padding-inline:20px!important}.google-form-builder{max-width:940px!important;gap:16px!important;margin:12px auto!important}.google-form-cover{position:relative;overflow:hidden;padding:28px 30px!important;border-radius:19px!important;border-top:0!important;background:linear-gradient(125deg,#6554bf,#8976dc 68%,#b19be9)!important;box-shadow:0 12px 30px #7763c52b}.google-form-cover:after{content:'✦';position:absolute;right:28px;top:4px;font-size:88px;line-height:1;color:#ffffff20}.google-form-cover h2{font-size:clamp(21px,3vw,27px)!important;margin:9px 0 6px!important}.google-form-cover p{font-size:12px!important;max-width:580px;line-height:1.6}.quiz-builder-steps{display:flex;gap:8px;flex-wrap:wrap;margin-top:19px}.quiz-builder-steps span{padding:7px 11px;border-radius:999px;background:#ffffff20;color:#fff9;font-size:9px;font-weight:800}.quiz-builder-steps span.active{background:#fff;color:#6b58c3}.google-form-builder .form-card,.builder-question{border-radius:17px!important;padding:clamp(17px,2.5vw,24px)!important;box-shadow:0 7px 22px #463a7008}.google-form-builder .form-card{border-top:4px solid #8b7be0!important}.builder-question{border-left:4px solid #8b7be0!important}.builder-question-head{margin-bottom:12px}.question-title-input{font-size:14px!important;min-height:46px}.builder-controls select{min-height:42px;border:1px solid #e8e4f1;border-radius:11px;padding:9px 12px}.builder-controls label input{min-height:38px;border:1px solid #e8e4f1;border-radius:10px;padding:7px 9px}.builder-option{min-width:0}.builder-option>input:nth-child(2){min-width:0;min-height:40px}.add-question-btn{min-height:43px;border-style:dashed!important}.builder-footer{position:sticky;bottom:0;z-index:2;justify-content:space-between!important;align-items:center;padding:13px 15px!important;margin:2px -2px 0;background:#ffffffed;backdrop-filter:blur(10px);border:1px solid #eeeaf6;border-radius:15px;box-shadow:0 8px 24px #40335d10}.builder-footer .primary-btn,.builder-footer .outline-btn{min-height:42px;padding-inline:17px!important}
+.quiz-head-actions .primary-btn{min-height:44px;padding-inline:20px!important}.google-form-builder{max-width:940px!important;gap:16px!important;margin:12px auto!important}.google-form-cover{position:relative;overflow:hidden;padding:28px 30px!important;border-radius:19px!important;border-top:0!important;background:linear-gradient(125deg,#6554bf,#8976dc 68%,#b19be9)!important;box-shadow:0 12px 30px #7763c52b}.google-form-cover:after{content:'✦';position:absolute;right:68px;top:4px;font-size:88px;line-height:1;color:#ffffff20}.google-form-cover .quiz-builder-close{position:absolute;right:16px;top:16px;z-index:3;width:36px;height:36px;border:1px solid #ffffff50;background:#ffffff20!important;color:#fff!important}.google-form-cover h2{font-size:clamp(21px,3vw,27px)!important;margin:9px 0 6px!important}.google-form-cover p{font-size:12px!important;max-width:580px;line-height:1.6}.quiz-builder-steps{display:flex;gap:8px;flex-wrap:wrap;margin-top:19px}.quiz-builder-steps span{padding:7px 11px;border-radius:999px;background:#ffffff20;color:#fff9;font-size:9px;font-weight:800}.quiz-builder-steps span.active{background:#fff;color:#6b58c3}.google-form-builder .form-card,.builder-question{border-radius:17px!important;padding:clamp(17px,2.5vw,24px)!important;box-shadow:0 7px 22px #463a7008}.google-form-builder .form-card{border-top:4px solid #8b7be0!important}.builder-question{border-left:4px solid #8b7be0!important}.builder-question-head{margin-bottom:12px}.question-title-input{font-size:14px!important;min-height:46px}.builder-controls select{min-height:42px;border:1px solid #e8e4f1;border-radius:11px;padding:9px 12px}.builder-controls label input{min-height:38px;border:1px solid #e8e4f1;border-radius:10px;padding:7px 9px}.builder-option{min-width:0}.builder-option>input:nth-child(2){min-width:0;min-height:40px}.add-question-btn{min-height:43px;border-style:dashed!important}.builder-footer{position:sticky;bottom:0;z-index:2;justify-content:space-between!important;align-items:center;padding:13px 15px!important;margin:2px -2px 0;background:#ffffffed;backdrop-filter:blur(10px);border:1px solid #eeeaf6;border-radius:15px;box-shadow:0 8px 24px #40335d10}.builder-footer .primary-btn,.builder-footer .outline-btn{min-height:42px;padding-inline:17px!important}
 .quiz-box>.plain-link,.video-form-back,.quiz-builder-back{font-weight:800}.quiz-card>.primary-btn{min-height:42px;padding-inline:17px!important}
 @media(max-width:680px){.video-form-fields{grid-template-columns:minmax(0,1fr)}.video-form-hero{align-items:flex-start;padding:15px}.video-form-hero-icon{width:45px;height:45px}.video-form-hero h3{font-size:17px}.video-form-footer{align-items:stretch;flex-direction:column}.video-form-footer .modal-actions{width:100%}.video-form-footer .modal-actions>*{flex:1}.google-form-cover{padding:22px 19px!important}.google-form-cover:after{right:10px;font-size:64px}.quiz-builder-steps{gap:6px}.quiz-builder-steps span{font-size:8px;padding:6px 8px}.builder-footer{position:static;margin-top:8px}.builder-footer>*{flex:1}.builder-controls{width:100%}.builder-controls select{max-width:none;width:100%}}
 
 /* V33 — video dan pembuat latihan memakai popup konsisten dengan editor lain */
 .editor-modal-backdrop{position:fixed;inset:0;z-index:1200;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(35,30,58,.54);backdrop-filter:blur(6px);animation:resultsFadeIn .16s ease-out}
-.editor-modal{width:min(920px,calc(100vw - 32px));max-height:min(92vh,920px);overflow:auto;overscroll-behavior:contain;margin:0!important;box-shadow:0 24px 80px rgba(35,25,65,.25)!important}
+.editor-modal{width:min(920px,calc(100vw - 32px));max-height:min(92vh,920px);overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;margin:0!important;box-shadow:0 24px 80px rgba(35,25,65,.25)!important;scrollbar-width:thin;scrollbar-color:#c9c1df transparent}
+.editor-modal::-webkit-scrollbar{width:9px}.editor-modal::-webkit-scrollbar-track{background:transparent;margin:12px 0}.editor-modal::-webkit-scrollbar-thumb{border:2px solid transparent;border-radius:99px;background:#c9c1df;background-clip:padding-box}.editor-modal::-webkit-scrollbar-thumb:hover{background:#a99dc9;background-clip:padding-box}
+html:has(.editor-modal-backdrop){overflow:hidden}
 .video-editor-modal{width:min(820px,calc(100vw - 32px));padding:clamp(18px,3vw,30px)!important}
 .quiz-builder-modal{width:min(960px,calc(100vw - 32px));padding:clamp(16px,2.4vw,26px)!important}
 .editor-modal .video-form-back,.editor-modal .quiz-builder-back{margin-top:0}
@@ -1083,3 +1085,575 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 /* V56-V60: komponen tambahan yang berdiri sendiri; gaya lama tetap dipertahankan. */
 .nf-panel{display:flex;flex-direction:column;gap:18px}.nf-panel .panel-head{align-items:center}.nf-error{padding:12px 15px;border:1px solid #f0b7b7;background:#fff4f3;color:#9b3030;border-radius:14px;font-size:13px}.nf-stat{display:flex;align-items:center;gap:12px;padding:18px 20px;border-radius:18px;background:linear-gradient(120deg,#f1eaff,#eef6ff);color:#55418c}.nf-stat svg{width:25px;height:25px}.nf-stat b{font-size:25px}.nf-stat span{font-size:13px;color:#655d79}.nf-list{display:grid;gap:12px}.nf-card{display:flex;align-items:flex-start;gap:14px;padding:17px;border:1px solid var(--line,#e8e5ef);border-radius:17px;background:var(--card,#fff);color:inherit;text-align:left}.nf-card-main{display:flex;flex:1;min-width:0;flex-direction:column;gap:6px}.nf-card-main>b,.nf-card>b{font-size:15px}.nf-card-main small,.nf-card small{font-size:12px;color:var(--muted,#777)}.nf-card-main p{margin:2px 0;color:var(--muted,#666);font-size:13px;line-height:1.6}.nf-step{display:grid;place-items:center;min-width:34px;height:34px;border-radius:12px;background:#f0eaff;color:#7558b6;font-weight:700}.nf-step svg{width:21px}.nf-form{display:grid;gap:10px}.nf-form h3{display:flex;align-items:center;gap:8px;margin:0 0 4px}.nf-form label,.nf-toolbar label{font-size:12px;font-weight:700;color:var(--muted,#777)}.nf-form input,.nf-form textarea,.nf-card textarea,.nf-grade input,.nf-toolbar select{width:100%;padding:11px 12px;border:1px solid var(--line,#dedbe7);border-radius:11px;background:var(--input,#fff);color:inherit;font:inherit}.nf-form textarea,.nf-card textarea{resize:vertical}.nf-evaluation{display:block}.nf-evaluation>.nf-card-main{width:100%}.nf-submitted{padding:10px 12px;background:#effaf2;border-radius:10px;color:#287448!important}.nf-responses{margin-top:15px;padding-top:14px;border-top:1px solid var(--line,#e8e5ef)}.nf-response{padding:12px 0;border-bottom:1px solid var(--line,#eee)}.nf-response p{font-weight:700;margin:0 0 6px}.nf-response blockquote{margin:0 0 10px;padding:10px 12px;border-left:3px solid #b9a6e8;background:#faf8ff;border-radius:7px;font-size:13px;white-space:pre-wrap}.nf-grade{display:flex;gap:8px;max-width:320px}.nf-grade input{min-width:0}.nf-toolbar{display:flex;align-items:center;gap:12px}.nf-toolbar select{max-width:300px}.nf-report-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.nf-report{display:flex;flex-direction:column}.nf-report-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.nf-report-metrics span{display:flex;flex-direction:column;gap:4px;font-size:11px;color:var(--muted,#777)}.nf-report-metrics strong{font-size:22px;color:var(--text,#333)}.nf-notice{width:100%;cursor:pointer;align-items:center}.nf-notice>svg{flex:none;color:#8a70c2}.nf-notice.is-read{opacity:.7;background:var(--soft,#faf9fc)}.nf-card a{font-size:13px;color:#7657b8;text-decoration:underline}.nf-book-form{grid-template-columns:repeat(2,minmax(0,1fr))}.nf-book-form h3,.nf-book-form button{grid-column:1/-1}.nf-book-form label{align-self:end}.nf-book-form input{min-width:0}
 @media(max-width:640px){.nf-panel .panel-head{align-items:flex-start}.nf-card{padding:13px;gap:10px}.nf-card>.primary-btn{font-size:11px;padding:9px}.nf-book-form{grid-template-columns:1fr}.nf-report-metrics{gap:5px}.nf-stat{padding:14px}.nf-grade{max-width:none}}
+
+/* EduSpace UI consistency — shared scale for student and admin screens */
+:root {
+  --ui-font-family: 'Nunito', 'DM Sans', sans-serif;
+  --ui-page-title: clamp(1.375rem, 1.2rem + .55vw, 1.7rem);
+  --ui-section-title: clamp(1.05rem, .98rem + .22vw, 1.2rem);
+  --ui-body: clamp(.875rem, .84rem + .1vw, .9375rem);
+  --ui-small: clamp(.75rem, .72rem + .08vw, .8125rem);
+  --ui-label: .6875rem;
+  --ui-panel-radius: 18px;
+  --ui-card-radius: 15px;
+  --ui-panel-space: clamp(16px, 2vw, 26px);
+  --ui-card-space: clamp(13px, 1.5vw, 18px);
+}
+
+.app-shell {
+  font-family: var(--ui-font-family);
+  font-size: var(--ui-body);
+  line-height: 1.6;
+}
+.app-shell :where(button, input, textarea, select) { font-family: var(--ui-font-family); }
+.main-area, .page-content, .content-panel, .dashboard { min-width: 0; }
+.page-content { padding: clamp(18px, 2.4vw, 34px); }
+.content-panel {
+  min-height: 0;
+  padding: var(--ui-panel-space);
+  border-radius: var(--ui-panel-radius);
+}
+
+/* One heading scale across the dashboard and every student/admin menu. */
+.app-shell :is(.panel-head h2, .section-title h2, .objectives-hero-copy h2) {
+  font-size: var(--ui-page-title);
+  line-height: 1.25;
+  letter-spacing: -.035em;
+}
+.app-shell :is(.panel-head p, .objectives-hero-copy p) {
+  font-size: var(--ui-body);
+  line-height: 1.65;
+}
+.app-shell :is(.eyebrow, .module-count, .stat-card > span) {
+  font-size: var(--ui-label);
+}
+.section-title { gap: 14px; flex-wrap: wrap; }
+.section-title h2 { margin-top: 5px; }
+
+/* Menu banners share dimensions; their existing subject colors and artwork remain. */
+.content-panel > .panel-head.menu-hero {
+  position: relative;
+  min-height: 158px;
+  margin: 0 0 clamp(20px, 2.2vw, 28px);
+  padding: clamp(23px, 2.5vw, 32px);
+  border-radius: var(--ui-panel-radius);
+  overflow: hidden;
+}
+.content-panel > .panel-head.menu-hero > div:first-child {
+  position: relative;
+  z-index: 1;
+  max-width: min(760px, calc(100% - 150px));
+}
+.content-panel > .panel-head.menu-hero h2 {
+  margin: 7px 0 8px;
+  font-size: var(--ui-page-title);
+  line-height: 1.25;
+  letter-spacing: -.035em;
+}
+.content-panel > .panel-head.menu-hero h2 .menu-title-icon {
+  display: inline-grid;
+  width: 36px;
+  height: 36px;
+  margin-left: 5px;
+  vertical-align: middle;
+  place-items: center;
+  border-radius: 11px;
+  background: #ffffffa8;
+}
+.content-panel > .panel-head.menu-hero p { max-width: 620px; margin: 0; }
+.content-panel > .panel-head.menu-hero::after {
+  right: clamp(22px, 4vw, 54px);
+  width: clamp(82px, 10vw, 126px);
+  height: clamp(82px, 10vw, 126px);
+}
+.welcome-banner {
+  min-height: 190px;
+  padding: clamp(22px, 2.5vw, 31px) clamp(20px, 3vw, 36px);
+  border-radius: var(--ui-panel-radius);
+}
+.welcome-copy h1 { font-size: clamp(1.5rem, 1.25rem + .65vw, 1.8rem); line-height: 1.25; }
+.welcome-copy p { font-size: var(--ui-body); line-height: 1.65; }
+
+/* Reuse one card shape and spacing rhythm without changing each feature's layout. */
+.app-shell :is(
+  .stat-card, .module-card, .activity-card, .motivation-card, .content-row,
+  .quiz-card, .assignment-card, .nf-card, .objective-subject-group,
+  .student-quiz-section, .video-card, .reflection-card, .task-card
+) { border-radius: var(--ui-card-radius); }
+.module-card { padding: var(--ui-card-space); }
+.module-card > b { font-size: var(--ui-small); line-height: 1.45; }
+.module-card p { font-size: var(--ui-label); line-height: 1.55; }
+.app-shell :is(.activity-card, .motivation-card, .stat-card) { padding: var(--ui-card-space); }
+.app-shell :is(.card-heading h3, .student-quiz-section > .card-heading h3) {
+  font-size: var(--ui-section-title);
+  line-height: 1.35;
+}
+.app-shell :is(.content-row .row-info b, .quiz-card h3, .assignment-card h3, .nf-card-main > b) {
+  font-size: var(--ui-small);
+  line-height: 1.45;
+}
+.app-shell :is(.content-row .row-info small, .quiz-card p, .assignment-card p, .nf-card-main p) {
+  font-size: var(--ui-small);
+  line-height: 1.6;
+}
+.app-shell :is(.primary-btn, .outline-btn, .banner-btn) { min-height: 40px; font-size: var(--ui-small); }
+.app-shell :is(input, textarea, select) { font-size: var(--ui-small); }
+
+/* Fluid grids prevent clipped cards and keep reading widths comfortable. */
+.stats-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 205px), 1fr)); gap: clamp(10px, 1.4vw, 15px); }
+.module-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 205px), 1fr)); gap: clamp(10px, 1.4vw, 15px); }
+.bottom-grid { grid-template-columns: minmax(0, 1.5fr) minmax(240px, 1fr); gap: clamp(12px, 1.6vw, 18px); }
+.app-shell :is(.content-list, .quiz-list, .assignment-list, .reflection-list, .objective-groups, .nf-list) { min-width: 0; }
+.app-shell :is(.content-row, .quiz-card, .assignment-card, .nf-card) { min-width: 0; overflow-wrap: anywhere; }
+
+@media (max-width: 900px) {
+  .bottom-grid { grid-template-columns: minmax(0, 1fr); }
+  .content-panel > .panel-head.menu-hero { min-height: 148px; }
+}
+@media (max-width: 700px) {
+  .page-content { padding: 16px 14px 28px; }
+  .content-panel { padding: 16px; border-radius: 16px; }
+  .content-panel > .panel-head.menu-hero {
+    min-height: 136px;
+    padding: 21px 19px;
+    margin-bottom: 18px;
+    border-radius: 16px;
+  }
+  .content-panel > .panel-head.menu-hero > div:first-child { max-width: calc(100% - 76px); }
+  .content-panel > .panel-head.menu-hero::after { right: 14px; width: 64px; height: 64px; opacity: .5; }
+  .content-panel > .panel-head.menu-hero h2 { font-size: clamp(1.25rem, 5vw, 1.45rem); }
+  .content-panel > .panel-head.menu-hero h2 .menu-title-icon { width: 31px; height: 31px; }
+  .content-panel > .panel-head.menu-hero p { font-size: var(--ui-small); }
+  .welcome-banner { min-height: 162px; padding: 20px; }
+  .welcome-copy h1 { font-size: clamp(1.35rem, 5.6vw, 1.55rem); }
+  .stats-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr)); }
+  .module-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat-card { min-width: 0; }
+  .app-shell :is(.stat-card strong, .nf-stat b) { font-size: 1.25rem; }
+}
+@media (max-width: 390px) {
+  .content-panel { padding: 13px; }
+  .content-panel > .panel-head.menu-hero { padding: 18px 16px; }
+  .content-panel > .panel-head.menu-hero > div:first-child { max-width: 100%; }
+  .content-panel > .panel-head.menu-hero::after { display: none; }
+  .module-grid { grid-template-columns: minmax(0, 1fr); }
+  .stats-grid { grid-template-columns: minmax(0, 1fr); }
+  .date-pill { max-width: 100%; white-space: normal; }
+}
+
+/* Admin content manager: same subject-first flow and inline editor across menus. */
+.admin-manager-overview { display:grid; gap:22px; margin-top:4px; }
+.admin-subject-view-head { display:grid; grid-template-columns:auto minmax(0,1fr) auto auto; align-items:center; gap:14px; margin:5px 0 18px; padding:15px 17px; border:1px solid #eeeaf6; border-radius:15px; background:linear-gradient(120deg,#faf8ff,#fff); }
+.admin-subject-view-head > div { min-width:0; }
+.admin-subject-view-head h3 { margin:3px 0 0; font-size:16px; line-height:1.35; }
+.admin-subject-view-head .primary-btn { white-space:nowrap; }
+.video-admin-head-actions { display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:12px; position:relative; z-index:1; }
+.admin-editor-page { width:min(100%, 980px); margin:18px auto 0; min-width:0; }
+.admin-inline-editor { width:100%; max-width:none; margin:0 auto; display:grid; gap:12px; padding:clamp(18px,2.4vw,30px); border:1px solid #ece8f4; border-radius:18px; background:#fff; box-shadow:0 10px 30px #34265b08; }
+.admin-inline-editor .admin-form-back { justify-self:start; margin-bottom:2px; }
+.admin-inline-editor .field-label { margin-top:5px; }
+.admin-inline-editor .modal-head { margin:0 0 4px; }
+.admin-inline-editor .modal-actions { margin-top:6px; }
+.admin-inline-editor .builder-footer { position:sticky; bottom:0; padding:12px 0 2px; background:linear-gradient(180deg,#ffffffd9,#fff 24%); }
+.admin-inline-editor .google-form-cover { border-radius:15px; }
+.admin-inline-editor .form-card { width:100%; max-width:none; margin:0; }
+.admin-form-heading-panel { margin-bottom:0; }
+.admin-editor-page-hint { margin:16px 0; padding:18px; border:1px solid #ece8f4; border-radius:14px; background:#faf8ff; }
+.admin-editor-page-hint b { font-size:14px; }
+.admin-editor-page-hint p { margin:5px 0 0; color:var(--muted); font-size:12px; }
+.admin-inline-editor.video-editor-modal { max-width:850px; }
+.admin-inline-editor.quiz-builder-modal { max-width:900px; }
+.admin-inline-editor.assignment-create-modal { max-width:760px; }
+
+@media(max-width:760px) {
+  .admin-subject-view-head { grid-template-columns:minmax(0,1fr) auto; align-items:start; gap:9px; padding:13px; }
+  .admin-subject-view-head > .plain-link { grid-column:1/-1; }
+  .admin-subject-view-head > span { grid-column:1/-1; }
+  .admin-subject-view-head .primary-btn { grid-column:1/-1; width:100%; }
+  .video-admin-head-actions { align-items:stretch; flex-direction:column; gap:6px; }
+  .video-admin-head-actions .primary-btn { justify-content:center; }
+  .admin-editor-page { margin-top:14px; }
+  .admin-inline-editor { padding:16px; border-radius:16px; }
+}
+@media(max-width:430px) {
+  .admin-subject-view-head { grid-template-columns:minmax(0,1fr); }
+  .admin-subject-view-head > * { grid-column:1!important; }
+  .admin-inline-editor .builder-footer { flex-direction:column; align-items:stretch; }
+  .admin-inline-editor .builder-footer .primary-btn,
+  .admin-inline-editor .builder-footer .outline-btn { width:100%; justify-content:center; }
+}
+
+/* Compact spacing rhythm across dashboards and every menu. */
+:root {
+  --ui-section-gap: clamp(12px, 1.4vw, 18px);
+  --ui-card-gap: clamp(9px, 1vw, 12px);
+  --ui-panel-space: clamp(14px, 1.75vw, 22px);
+}
+.section-title { margin: 19px 0 11px; gap: 11px; }
+.content-title { margin-top: 20px; }
+.stats-grid, .module-grid { gap: var(--ui-card-gap); }
+.bottom-grid { gap: var(--ui-card-gap); margin-top: 13px; }
+.content-panel { padding: var(--ui-panel-space); }
+.panel-head { margin-bottom: 17px; }
+.content-panel > .panel-head.menu-hero {
+  margin-bottom: var(--ui-section-gap);
+  padding: clamp(20px, 2.2vw, 28px);
+}
+.welcome-banner { margin-bottom: 0; }
+.admin-manager-overview { gap: 15px; }
+.objective-menu-actions { gap: 10px; margin: 14px 0; }
+.objective-menu-action, .objective-menu-note { gap: 11px; padding: 14px 16px; border-radius: 15px; }
+.objective-subject-menu { gap: 10px; margin-top: 11px; }
+.objective-subject-tile { gap: 11px; padding: 14px; border-radius: 15px; }
+.objectives-section-heading { margin: 16px 0 10px; }
+.admin-subject-view-head { gap: 10px; margin: 4px 0 13px; padding: 12px 14px; }
+.nf-panel { gap: 14px; }
+.nf-list { gap: 9px; }
+.nf-card { gap: 11px; padding: 14px; }
+.video-grid { gap: 12px; }
+.student-task-section { gap: 10px; margin-bottom: 22px; }
+.student-quiz-sections { gap: 16px; }
+.student-quiz-section { padding: 17px; }
+
+@media (max-width: 700px) {
+  .content-panel { padding: 14px; }
+  .content-panel > .panel-head.menu-hero { margin-bottom: 12px; padding: 17px 16px; }
+  .section-title { margin: 16px 0 9px; }
+  .content-title { margin-top: 17px; }
+  .stats-grid, .module-grid, .bottom-grid { gap: 9px; }
+  .admin-manager-overview { gap: 12px; }
+  .objective-menu-actions { margin: 10px 0; }
+  .objective-subject-menu { gap: 9px; margin-top: 9px; }
+  .objective-subject-tile { padding: 12px; }
+  .admin-subject-view-head { margin-bottom: 10px; padding: 11px; }
+  .nf-panel { gap: 11px; }
+  .nf-card { padding: 12px; }
+  .student-quiz-section { padding: 13px; }
+}
+
+/* Compact feature forms use the same centered popup pattern as other editors. */
+.nf-popup-form {
+  width: min(680px, calc(100vw - 32px));
+  max-height: min(90vh, 860px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  display: grid;
+  gap: 10px;
+  margin: 0 !important;
+  padding: clamp(18px, 3vw, 28px) !important;
+}
+.nf-popup-form .field-label { margin: 6px 0 0; }
+.nf-popup-form .admin-form-back { margin: 0 0 4px; }
+.nf-popup-title { display:flex; align-items:center; justify-content:space-between; gap:14px; min-width:0; margin-bottom:4px; }
+.nf-popup-title h3 { display:flex; align-items:center; gap:9px; min-width:0; margin:0; font-size:16px; line-height:1.35; }
+.nf-popup-title .icon-btn { flex:0 0 36px; width:36px; height:36px; }
+.nf-popup-form > .primary-btn { grid-column:1/-1; width:100%; min-height:44px; justify-content:center; margin-top:5px; }
+.nf-popup-form.nf-book-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.nf-popup-form.nf-book-form .nf-popup-title,
+.nf-popup-form.nf-book-form button { grid-column: 1 / -1; }
+.assignment-create-modal .modal-head { display:flex; align-items:flex-start; justify-content:space-between; gap:14px; }
+.assignment-create-modal .modal-head > div { min-width:0; }
+.assignment-create-modal .modal-head .icon-btn { flex:0 0 36px; }
+.assignment-create-modal .modal-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.assignment-create-modal .modal-actions > button { width:100%; min-height:44px; justify-content:center; }
+.objective-form-actions { display:flex; justify-content:flex-end; gap:10px; }
+.objective-form-actions > button { min-width:148px; min-height:44px; justify-content:center; }
+.material-editor-modal .content-editor-footer .modal-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.material-editor-modal .content-editor-footer .modal-actions > button { min-width:0; width:100%; min-height:44px; justify-content:center; }
+.editor-modal .modal-actions > button,
+.editor-modal .objective-form-actions > button,
+.editor-modal .creator-profile-modal-footer > button { min-height:44px; justify-content:center; }
+.video-editor-modal .video-form-footer .modal-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.video-editor-modal .video-form-footer .modal-actions > button,
+.creator-profile-modal-footer > button { min-width:140px; }
+.quiz-builder-modal .builder-footer > button { min-width:150px; min-height:44px; justify-content:center; }
+/* Keep cancel and save actions the same size in every editor popup. */
+.editor-modal :is(.modal-actions,.objective-form-actions,.creator-profile-modal-footer,.video-form-footer .modal-actions) > button,
+.assignment-grade-form .builder-footer > button { box-sizing:border-box; width:100%; min-width:0!important; max-width:none; flex:1 1 0; margin:0; }
+.quiz-builder-modal .builder-footer { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.quiz-builder-modal .builder-footer > button { width:100%; min-width:0; }
+.objective-editor-modal { width: min(680px, calc(100vw - 32px)); display: grid; gap: 16px; padding: clamp(18px, 3vw, 28px) !important; }
+.objective-editor-modal .content-editor-hero { margin: 0 0 2px; }
+.objective-editor-modal .objective-form-fields { grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); }
+@media(max-width:650px) {
+  .nf-popup-form { width: calc(100vw - 16px); max-height: 90vh; padding: 16px !important; }
+  .nf-popup-form.nf-book-form { grid-template-columns: 1fr; }
+  .assignment-create-modal .modal-actions { grid-template-columns:1fr 1fr; }
+  .assignment-create-modal .modal-actions > button { padding-inline:10px!important; }
+  .video-editor-modal .video-form-footer .modal-actions { grid-template-columns:1fr 1fr; }
+  .video-editor-modal .video-form-footer .modal-actions > button { min-width:0; padding-inline:10px!important; }
+  .quiz-builder-modal .builder-footer > button { min-width:0; }
+  .objective-form-actions { display:grid; grid-template-columns:1fr 1fr; width:100%; }
+  .objective-form-actions > button { min-width:0; width:100%; }
+  .objective-editor-modal { width: calc(100vw - 16px); padding: 16px !important; }
+  .objective-editor-modal .objective-form-fields { grid-template-columns: 1fr; }
+}
+
+/* Friendly middle-school banner refresh based on the supplied illustration reference. */
+.content-panel > .panel-head.menu-hero h2,
+.fantasy-theme .content-panel > .panel-head.menu-hero h2,
+.objectives-hero-copy h2,
+.fantasy-theme .objectives-hero-copy h2 {
+  font-family: 'Trebuchet MS', 'Arial Rounded MT Bold', Arial, sans-serif !important;
+  font-weight: 900;
+  letter-spacing: -.025em;
+  background: none !important;
+  color: var(--hero-title, #344a67) !important;
+  -webkit-text-fill-color: var(--hero-title, #344a67) !important;
+  text-shadow: 0 2px 0 rgba(255,255,255,.75), 0 5px 14px rgba(53,83,119,.12);
+}
+.content-panel > .panel-head.menu-hero h2 .menu-title-icon {
+  color: var(--hero-accent, #438c9c) !important;
+  -webkit-text-fill-color: var(--hero-accent, #438c9c) !important;
+  background: rgba(255,255,255,.84);
+  box-shadow: 0 4px 13px rgba(53,83,119,.1);
+}
+.content-panel > .panel-head.menu-hero::after {
+  content: '' !important;
+  right: clamp(20px, 3.4vw, 48px);
+  width: clamp(150px, 18vw, 220px);
+  height: clamp(106px, 13vw, 150px);
+  border: 0 !important;
+  border-radius: 0 !important;
+  background:none !important;
+  box-shadow: none !important;
+  clip-path: none !important;
+  opacity: 1;
+  transform: translateY(-50%) !important;
+}
+.content-panel > .panel-head.menu-hero > div:first-child { max-width: min(760px, calc(100% - 220px)); }
+.welcome-banner,
+.fantasy-theme .welcome-banner {
+  background: linear-gradient(116deg,#def6ef 0%,#e8f5ff 58%,#f0edff 100%) !important;
+  border: 1px solid #d7ece8 !important;
+}
+.banner-students-art {
+  flex: 0 0 clamp(190px, 25vw, 300px);
+  min-height: 150px;
+  margin: -8px -10px -8px 18px;
+  background:none;
+}
+@media(max-width:700px) {
+  .content-panel > .panel-head.menu-hero > div:first-child { max-width: calc(100% - 92px); }
+  .content-panel > .panel-head.menu-hero::after { right: 8px; width: 96px; height: 82px; opacity: .96; }
+  .banner-students-art { position:absolute; top:0; right:5px; bottom:0; width:126px; min-height:0; margin:0; opacity:.27; pointer-events:none; }
+  .welcome-copy { max-width:100%; }
+}
+@media(max-width:420px) {
+  .content-panel > .panel-head.menu-hero > div:first-child { max-width: calc(100% - 76px); }
+  .content-panel > .panel-head.menu-hero::after { width:80px; height:72px; right:2px; }
+  .banner-students-art { width:98px; opacity:.19; }
+}
+
+/* Banner pack integration: show each illustration on the right, keeping live UI text readable. */
+.content-panel > .panel-head.menu-hero.menu-hero-materi::after,
+.content-panel > .panel-head.menu-hero.menu-hero-pembelajaran::after { background-image:url('./assets/banners/02-materi.jpg') !important; }
+.content-panel > .panel-head.menu-hero.menu-hero-video::after { background-image:url('./assets/banners/03-video-pembelajaran.jpg') !important; }
+.content-panel > .panel-head.menu-hero.menu-hero-contoh::after { background-image:url('./assets/banners/04-contoh-teks.jpg') !important; }
+.content-panel > .panel-head.menu-hero.menu-hero-lkpd::after { background-image:url('./assets/banners/05-lkpd.jpg') !important; }
+.content-panel > .panel-head.menu-hero.menu-hero-latihan::after { background-image:url('./assets/banners/06-latihan-soal.jpg') !important; }
+.content-panel > .panel-head.menu-hero.menu-hero-tugas::after { background-image:url('./assets/banners/07-tugas-menulis.jpg') !important; }
+.content-panel > .panel-head.menu-hero.menu-hero-evaluasi::after { background-image:url('./assets/banners/08-evaluasi.jpg') !important; }
+.content-panel > .panel-head.menu-hero.menu-hero-refleksi::after { background-image:url('./assets/banners/09-refleksi-kerja.jpg') !important; }
+.content-panel > .panel-head.menu-hero.menu-hero-pustaka::after { background-image:url('./assets/banners/10-daftar-pustaka.jpg') !important; }
+.content-panel > .panel-head.menu-hero.menu-hero-nilai::after { background-image:url('./assets/banners/11-ringkasan-nilai.jpg') !important; }
+.content-panel > .panel-head.menu-hero.menu-hero-laporan::after { background-image:url('./assets/banners/12-laporan-kemajuan.jpg') !important; }
+.content-panel > .panel-head.menu-hero.menu-hero-notifikasi::after { background-image:url('./assets/banners/13-notifikasi.jpg') !important; }
+.content-panel > .panel-head.menu-hero.menu-hero-akun::after,
+.content-panel > .panel-head.menu-hero.menu-hero-profil::after { background-image:url('./assets/banners/14-dashboard-eduspace.jpg') !important; }
+.content-panel > .panel-head.menu-hero::after { background-position:right center !important; background-size:auto 100% !important; }
+.objectives-hero { position:relative; }
+.objectives-hero-art { display:none !important; }
+.objectives-hero::after {
+  content:''; position:absolute; top:50%; right:18px; width:clamp(180px,24vw,270px); height:145px;
+  background:url('./assets/banners/01-tujuan-pembelajaran.jpg') right center / auto 100% no-repeat;
+  transform:translateY(-50%); pointer-events:none;
+}
+.objectives-hero-copy { max-width:min(680px,calc(100% - 240px)); }
+.banner-students-art { background:url('./assets/banners/14-dashboard-eduspace.jpg') right center / auto 100% no-repeat; }
+@media(max-width:700px) {
+  .content-panel > .panel-head.menu-hero::after { background-size:auto 100% !important; }
+  .objectives-hero::after { right:2px; width:115px; height:88px; opacity:.95; }
+  .objectives-hero-copy { max-width:calc(100% - 92px); }
+}
+@media(max-width:430px) {
+  .objectives-hero::after { width:86px; height:72px; right:0; opacity:.8; }
+  .objectives-hero-copy { max-width:calc(100% - 64px); }
+}
+
+/* Use the supplied banner files as complete, unduplicated menu headers. */
+.content-panel > .panel-head.menu-hero {
+  display:block !important;
+  width:100%;
+  min-height:0 !important;
+  height:auto !important;
+  aspect-ratio:2.42 / 1;
+  padding:0 !important;
+  border-radius:var(--ui-panel-radius);
+  background-position:center !important;
+  background-size:100% 100% !important;
+  background-repeat:no-repeat !important;
+}
+.content-panel > .panel-head.menu-hero > div:first-child {
+  position:absolute !important;
+  width:1px !important;
+  height:1px !important;
+  padding:0 !important;
+  margin:-1px !important;
+  overflow:hidden !important;
+  clip:rect(0,0,0,0) !important;
+  clip-path:inset(50%) !important;
+  white-space:nowrap !important;
+  border:0 !important;
+}
+.content-panel > .panel-head.menu-hero > button,
+.content-panel > .panel-head.menu-hero::after { display:none !important; }
+.content-panel > .panel-head.menu-hero.menu-hero-materi,
+.content-panel > .panel-head.menu-hero.menu-hero-pembelajaran { background-image:url('./assets/banners/02-materi.jpg') !important; }
+.content-panel > .panel-head.menu-hero.menu-hero-video { background-image:url('./assets/banners/03-video-pembelajaran.jpg') !important; }
+.content-panel > .panel-head.menu-hero.menu-hero-contoh { background-image:url('./assets/banners/04-contoh-teks.jpg') !important; }
+.content-panel > .panel-head.menu-hero.menu-hero-lkpd { background-image:url('./assets/banners/05-lkpd.jpg') !important; }
+.content-panel > .panel-head.menu-hero.menu-hero-latihan { background-image:url('./assets/banners/06-latihan-soal.jpg') !important; }
+.content-panel > .panel-head.menu-hero.menu-hero-tugas { background-image:url('./assets/banners/07-tugas-menulis.jpg') !important; }
+.content-panel > .panel-head.menu-hero.menu-hero-evaluasi { background-image:url('./assets/banners/08-evaluasi.jpg') !important; }
+.content-panel > .panel-head.menu-hero.menu-hero-refleksi { background-image:url('./assets/banners/09-refleksi-kerja.jpg') !important; }
+.content-panel > .panel-head.menu-hero.menu-hero-pustaka { background-image:url('./assets/banners/10-daftar-pustaka.jpg') !important; }
+.content-panel > .panel-head.menu-hero.menu-hero-nilai { background-image:url('./assets/banners/11-ringkasan-nilai.jpg') !important; }
+.content-panel > .panel-head.menu-hero.menu-hero-laporan { background-image:url('./assets/banners/12-laporan-kemajuan.jpg') !important; }
+.content-panel > .panel-head.menu-hero.menu-hero-notifikasi { background-image:url('./assets/banners/13-notifikasi.jpg') !important; }
+.content-panel > .panel-head.menu-hero.menu-hero-akun,
+.content-panel > .panel-head.menu-hero.menu-hero-profil { background-image:url('./assets/banners/14-dashboard-eduspace.jpg') !important; }
+.objectives-hero {
+  aspect-ratio:2.42 / 1;
+  min-height:0 !important;
+  height:auto;
+  padding:0 !important;
+  border:0 !important;
+  background:url('./assets/banners/01-tujuan-pembelajaran.jpg') center / 100% 100% no-repeat !important;
+}
+.objectives-hero-copy {
+  position:absolute !important;
+  width:1px !important;
+  height:1px !important;
+  padding:0 !important;
+  margin:-1px !important;
+  overflow:hidden !important;
+  clip:rect(0,0,0,0) !important;
+  clip-path:inset(50%) !important;
+  white-space:nowrap !important;
+  border:0 !important;
+}
+.objectives-hero::after { display:none !important; }
+.welcome-banner {
+  display:block;
+  width:100%;
+  min-height:100px !important;
+  height:auto;
+  aspect-ratio:4.77 / 1;
+  padding:0 !important;
+  background:url('./assets/banners/14-dashboard-eduspace.jpg') center / 100% 100% no-repeat !important;
+  border:0 !important;
+  border-radius:var(--ui-panel-radius);
+}
+.dashboard-greeting {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  margin:14px 0 24px;
+  padding:16px 19px;
+  border:1px solid var(--line);
+  border-radius:var(--ui-panel-radius);
+  background:var(--card,#fff);
+}
+.dashboard-greeting h1 { margin:3px 0; color:var(--ink); font-size:clamp(19px,2.2vw,26px); }
+.dashboard-greeting p { margin:0; color:var(--muted); font-size:12px; }
+.dashboard-greeting .banner-btn { flex:none; margin:0; }
+@media(max-width:700px) {
+  .content-panel > .panel-head.menu-hero { aspect-ratio:2.42 / 1; }
+  .objectives-hero { aspect-ratio:2.42 / 1; }
+  .dashboard-greeting { align-items:flex-start; flex-direction:column; gap:12px; margin:11px 0 19px; padding:14px; }
+  .dashboard-greeting .banner-btn { width:100%; justify-content:center; }
+}
+
+/* Restore the previous compact banner dimensions. */
+.content-panel > .panel-head.menu-hero {
+  width:100%; aspect-ratio:auto !important; height:auto !important;
+  min-height:158px !important; background-size:100% 100% !important;
+}
+.content-panel > .panel-head.menu-hero.menu-hero-materi,
+.content-panel > .panel-head.menu-hero.menu-hero-pembelajaran { background-image:url('./assets/banners-wide/02-materi.jpg') !important; }
+.content-panel > .panel-head.menu-hero.menu-hero-video { background-image:url('./assets/banners-wide/03-video-pembelajaran.jpg') !important; }
+.content-panel > .panel-head.menu-hero.menu-hero-contoh { background-image:url('./assets/banners-wide/04-contoh-teks.jpg') !important; }
+.content-panel > .panel-head.menu-hero.menu-hero-lkpd { background-image:url('./assets/banners-wide/05-lkpd.jpg') !important; }
+.content-panel > .panel-head.menu-hero.menu-hero-latihan { background-image:url('./assets/banners-wide/06-latihan-soal.jpg') !important; }
+.content-panel > .panel-head.menu-hero.menu-hero-tugas { background-image:url('./assets/banners-wide/07-tugas-menulis.jpg') !important; }
+.content-panel > .panel-head.menu-hero.menu-hero-evaluasi { background-image:url('./assets/banners-wide/08-evaluasi.jpg') !important; }
+.content-panel > .panel-head.menu-hero.menu-hero-refleksi { background-image:url('./assets/banners-wide/09-refleksi-kerja.jpg') !important; }
+.content-panel > .panel-head.menu-hero.menu-hero-pustaka { background-image:url('./assets/banners-wide/10-daftar-pustaka.jpg') !important; }
+.content-panel > .panel-head.menu-hero.menu-hero-nilai { background-image:url('./assets/banners-wide/11-ringkasan-nilai.jpg') !important; }
+.content-panel > .panel-head.menu-hero.menu-hero-laporan { background-image:url('./assets/banners-wide/12-laporan-kemajuan.jpg') !important; }
+.content-panel > .panel-head.menu-hero.menu-hero-notifikasi { background-image:url('./assets/banners-wide/13-notifikasi.jpg') !important; }
+.content-panel > .panel-head.menu-hero.menu-hero-akun,
+.content-panel > .panel-head.menu-hero.menu-hero-profil { background-image:url('./assets/banners-wide/14-dashboard-eduspace.jpg') !important; }
+.objectives-hero { aspect-ratio:auto !important; width:100%; height:190px !important; min-height:190px !important; background-image:url('./assets/banners-wide/01-tujuan-pembelajaran.jpg') !important; background-size:100% 100% !important; }
+.welcome-banner { aspect-ratio:auto !important; width:100%; height:190px !important; min-height:190px !important; background-image:url('./assets/banners-wide/14-dashboard-eduspace.jpg') !important; background-size:100% 100% !important; }
+@media(max-width:900px) {
+  .content-panel > .panel-head.menu-hero { min-height:148px !important; }
+}
+@media(max-width:760px) {
+  .content-panel > .panel-head.menu-hero { min-height:136px !important; }
+  .content-panel > .panel-head.menu-hero.menu-hero-materi,
+  .content-panel > .panel-head.menu-hero.menu-hero-pembelajaran { background-image:url('./assets/banners/02-materi.jpg') !important; }
+  .content-panel > .panel-head.menu-hero.menu-hero-video { background-image:url('./assets/banners/03-video-pembelajaran.jpg') !important; }
+  .content-panel > .panel-head.menu-hero.menu-hero-contoh { background-image:url('./assets/banners/04-contoh-teks.jpg') !important; }
+  .content-panel > .panel-head.menu-hero.menu-hero-lkpd { background-image:url('./assets/banners/05-lkpd.jpg') !important; }
+  .content-panel > .panel-head.menu-hero.menu-hero-latihan { background-image:url('./assets/banners/06-latihan-soal.jpg') !important; }
+  .content-panel > .panel-head.menu-hero.menu-hero-tugas { background-image:url('./assets/banners/07-tugas-menulis.jpg') !important; }
+  .content-panel > .panel-head.menu-hero.menu-hero-evaluasi { background-image:url('./assets/banners/08-evaluasi.jpg') !important; }
+  .content-panel > .panel-head.menu-hero.menu-hero-refleksi { background-image:url('./assets/banners/09-refleksi-kerja.jpg') !important; }
+  .content-panel > .panel-head.menu-hero.menu-hero-pustaka { background-image:url('./assets/banners/10-daftar-pustaka.jpg') !important; }
+  .content-panel > .panel-head.menu-hero.menu-hero-nilai { background-image:url('./assets/banners/11-ringkasan-nilai.jpg') !important; }
+  .content-panel > .panel-head.menu-hero.menu-hero-laporan { background-image:url('./assets/banners/12-laporan-kemajuan.jpg') !important; }
+  .content-panel > .panel-head.menu-hero.menu-hero-notifikasi { background-image:url('./assets/banners/13-notifikasi.jpg') !important; }
+  .content-panel > .panel-head.menu-hero.menu-hero-akun,
+  .content-panel > .panel-head.menu-hero.menu-hero-profil { background-image:url('./assets/banners/14-dashboard-eduspace.jpg') !important; }
+  .objectives-hero { height:160px !important; min-height:160px !important; background-image:url('./assets/banners/01-tujuan-pembelajaran.jpg') !important; }
+  .welcome-banner { height:162px !important; min-height:162px !important; background-image:url('./assets/banners/14-dashboard-eduspace.jpg') !important; }
+}
+
+/* Keep supplied illustrations visible when the fantasy theme is active too.
+   Earlier theme rules set a higher-priority background shorthand that covered
+   the banner images on Dashboard and Tujuan Pembelajaran. */
+.app-shell.fantasy-theme .objectives-hero {
+  background:url('./assets/banners-wide/01-tujuan-pembelajaran.jpg') center / 100% 100% no-repeat !important;
+}
+.app-shell.fantasy-theme .welcome-banner {
+  background:url('./assets/banners-wide/14-dashboard-eduspace.jpg') center / 100% 100% no-repeat !important;
+  border:0 !important;
+  box-shadow:none !important;
+}
+.objectives-hero {
+  height:158px !important;
+  min-height:158px !important;
+  background-image:url('./assets/banners-wide/01-tujuan-pembelajaran.jpg') !important;
+  background-size:100% 100% !important;
+}
+@media(max-width:900px) {
+  .objectives-hero { height:148px !important; min-height:148px !important; }
+}
+@media(max-width:760px) {
+  .objectives-hero {
+    height:136px !important;
+    min-height:136px !important;
+    background-image:url('./assets/banners/01-tujuan-pembelajaran.jpg') !important;
+  }
+  .app-shell.fantasy-theme .objectives-hero {
+    background-image:url('./assets/banners/01-tujuan-pembelajaran.jpg') !important;
+    background-size:100% 100% !important;
+  }
+  .app-shell.fantasy-theme .welcome-banner {
+    background-image:url('./assets/banners/14-dashboard-eduspace.jpg') !important;
+    background-size:100% 100% !important;
+  }
+}
