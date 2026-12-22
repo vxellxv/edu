@@ -266,7 +266,7 @@ function App() {
   }, [loggedIn, currentUserId])
   const notificationItems = useMemo(() => {
     const items = []
-    const add = (id, title, detail, date, page) => items.push({ id: String(id), title, detail, date: date || new Date().toISOString(), page, activity: true })
+    const add = (id, title, detail, date, page) => items.push({ id: String(id), title, detail, date: date || '1970-01-01T00:00:00.000Z', page, activity: true })
     if (role === 'admin') {
       reflections.forEach(x => add(`reflection-${x.id}`, 'Refleksi baru dikirim', x.student_name || 'Siswa mengirim refleksi', x.created_at, 'refleksi'))
       assignmentSubmissions.forEach(x => add(`assignment-${x.id}`, 'Tugas siswa dikumpulkan', x.student_name || 'Ada pengumpulan tugas baru', x.submitted_at, 'tugas'))
