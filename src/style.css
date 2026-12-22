@@ -1701,3 +1701,9 @@ html:has(.editor-modal-backdrop){overflow:hidden}
 .nf-notice-actions .icon-btn{border:1px solid var(--line);background:var(--card,#fff)}
 @media(max-width:700px){.objective-outcomes-grid{grid-template-columns:1fr}.objective-outcome-card{padding:14px}.objective-outcome-card .objective-actions{flex-direction:row}.objectives-section-heading{align-items:center;flex-wrap:wrap}.objectives-section-heading>div{flex:1 1 100%}.report-overview{align-items:flex-start;flex-wrap:wrap;padding:16px}.report-overview>div:nth-child(2){flex:1 1 calc(100% - 65px)}.report-student-count{margin-left:62px}.nf-report .nf-report-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.nf-notice-actions{gap:4px}.nf-notice-actions .icon-btn{width:30px;height:30px}}
 @media(max-width:430px){.objective-editor-modal{width:calc(100vw - 16px);padding:16px!important}.objective-form-footer{align-items:stretch}.objective-form-actions{display:grid;grid-template-columns:1fr 1fr;width:100%}.objective-form-actions>button{width:100%;min-width:0}.report-overview h3{font-size:16px}.nf-report .nf-report-metrics>div{padding:9px 8px}.nf-notice-actions{flex-direction:column}}
+.objective-outcomes-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.objective-type-column{min-width:0;border:1px solid #e9e3f2;border-radius:18px;padding:15px;background:#fff}
+.objective-type-column>h3{margin:0 0 12px;color:#4d3d87;font-size:16px}
+.objective-type-items{display:grid;gap:12px}
+.objective-type-empty{border:1px dashed #ded6ee;border-radius:14px;padding:18px;color:#8b83a4;font-size:13px;line-height:1.5}
+@media(max-width:700px){.objective-outcomes-grid{grid-template-columns:1fr}.objective-type-column{padding:13px}}

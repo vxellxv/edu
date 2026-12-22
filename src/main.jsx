@@ -145,6 +145,7 @@ function App() {
   const [videoFile, setVideoFile] = useState(null)
   const [videoSaving, setVideoSaving] = useState(false)
   const [objectiveText, setObjectiveText] = useState('')
+  const [objectiveType, setObjectiveType] = useState('capaian')
   const [editingObjectiveId, setEditingObjectiveId] = useState(null)
   const [objectiveSaving, setObjectiveSaving] = useState(false)
   const [objectiveView, setObjectiveView] = useState('menu')
@@ -271,6 +272,15 @@ function App() {
       assignmentSubmissions.forEach(x => add(`assignment-${x.id}`, 'Tugas siswa dikumpulkan', x.student_name || 'Ada pengumpulan tugas baru', x.submitted_at, 'tugas'))
       lkpdSubmissions.forEach(x => add(`lkpd-${x.id}`, 'LKPD baru dikumpulkan', x.student_name || 'Ada jawaban LKPD baru', x.submitted_at, 'lkpd'))
       adminAttempts.forEach(x => add(`attempt-${x.id}`, 'Latihan selesai dikerjakan', x.student_name || 'Siswa menyelesaikan latihan', x.submitted_at, 'latihan'))
+      const sentNotices = new Map()
+      notificationRows.filter(row => row.created_by === currentUserId).forEach(row => {
+        const key = [row.created_by, row.title, row.body, row.created_at].join('|')
+        if (!sentNotices.has(key)) sentNotices.set(key, row)
+      })
+      sentNotices.forEach(row => items.push({
+        id: `sent-notice-${row.id}`, title: 'Pengumuman dikirim ke siswa',
+        detail: row.title || row.body, date: row.created_at, page: 'notifikasi', activity: true
+      }))
     } else {
       materials.forEach(x => add(`material-${x.id}`, 'Materi belajar tersedia', x.title, x.created_at, 'materi'))
       videoLessons.forEach(x => add(`video-${x.id}`, 'Video pembelajaran tersedia', x.title, x.created_at, 'video'))
@@ -615,18 +625,18 @@ function App() {
     const objective = objectiveText.trim()
     if (!objective) return
     setObjectiveSaving(true)
-    const payload = { subject: 'Bahasa Indonesia', objective }
+    const payload = { subject: 'Bahasa Indonesia', objective, objective_type: objectiveType }
     const result = editingObjectiveId
       ? await supabase.from('learning_objectives').update(payload).eq('id', editingObjectiveId).select().single()
       : await supabase.from('learning_objectives').insert({ ...payload, created_by: currentUserId }).select().single()
     setObjectiveSaving(false)
     if (result.error) { setNotice('Gagal menyimpan capaian pembelajaran: ' + result.error.message + '. Pastikan migrasi V18 sudah dijalankan.'); return }
     setObjectives(current => editingObjectiveId ? current.map(item => item.id === editingObjectiveId ? result.data : item) : [...current, result.data].sort((a,b) => new Date(a.created_at || 0) - new Date(b.created_at || 0)))
-    setObjectiveText(''); setEditingObjectiveId(null); setObjectiveView('menu')
+    setObjectiveText(''); setObjectiveType('capaian'); setEditingObjectiveId(null); setObjectiveView('menu')
     setNotice(editingObjectiveId ? 'Capaian pembelajaran berhasil diperbarui.' : 'Capaian pembelajaran berhasil ditambahkan.')
   }
-  function startObjectiveEditor(item = null) { setEditingObjectiveId(item?.id || null); setObjectiveText(item?.objective || ''); setObjectiveView('form') }
-  function closeObjectiveEditor() { setObjectiveView('menu'); setEditingObjectiveId(null); setObjectiveText('') }
+  function startObjectiveEditor(item = null) { setEditingObjectiveId(item?.id || null); setObjectiveText(item?.objective || ''); setObjectiveType(item?.objective_type || 'capaian'); setObjectiveView('form') }
+  function closeObjectiveEditor() { setObjectiveView('menu'); setEditingObjectiveId(null); setObjectiveText(''); setObjectiveType('capaian') }
   async function deleteObjective(item) {
     if (!window.confirm('Hapus capaian pembelajaran "' + item.objective + '"?')) return
     const { error } = await supabase.from('learning_objectives').delete().eq('id', item.id)
@@ -1260,7 +1270,7 @@ function App() {
         <div className="editor-modal-backdrop objective-modal-backdrop" onMouseDown={e => { if (e.target === e.currentTarget) closeObjectiveEditor() }}>
           <form className="objective-form form-card editor-modal objective-editor-modal" role="dialog" aria-modal="true" aria-label={editingObjectiveId ? 'Edit capaian pembelajaran' : 'Tambah capaian pembelajaran'} onSubmit={saveObjective} onMouseDown={e => e.stopPropagation()}>
             <div className="content-editor-hero"><div className="content-editor-icon"><Target size={23}/></div><div><span className="eyebrow">PENGELOLAAN PEMBELAJARAN</span><h3>{editingObjectiveId ? 'Edit capaian pembelajaran' : 'Tambah capaian pembelajaran'}</h3><p>Tuliskan kemampuan yang diharapkan dikuasai siswa.</p></div><button type="button" className="icon-btn" aria-label="Tutup" onClick={closeObjectiveEditor}><X/></button></div>
-            <div className="objective-form-fields objective-outcome-fields"><div className="objective-text-field"><label className="field-label" htmlFor="objective-text">Capaian pembelajaran</label><textarea id="objective-text" rows="4" value={objectiveText} onChange={e => setObjectiveText(e.target.value)} placeholder="Contoh: Siswa mampu memahami dan menyusun teks deskripsi..." maxLength={1000} required/></div></div>
+            <div className="objective-form-fields objective-outcome-fields"><div className="objective-text-field"><label className="field-label" htmlFor="objective-type">Jenis pembelajaran</label><select id="objective-type" value={objectiveType} onChange={e=>setObjectiveType(e.target.value)}><option value="capaian">Capaian Pembelajaran</option><option value="tujuan">Tujuan Pembelajaran</option></select></div><div className="objective-text-field"><label className="field-label" htmlFor="objective-text">Isi {objectiveType==='capaian'?'capaian':'tujuan'} pembelajaran</label><textarea id="objective-text" rows="4" value={objectiveText} onChange={e => setObjectiveText(e.target.value)} placeholder="Tuliskan kemampuan yang ingin dicapai siswa..." maxLength={1000} required/></div></div>
             <div className="objective-form-footer"><span className="muted small">Gunakan kalimat yang jelas dan mudah dipahami.</span><div className="objective-form-actions"><button type="button" className="outline-btn" onClick={closeObjectiveEditor}>Batal</button><button className="primary-btn" type="submit" disabled={objectiveSaving}>{objectiveSaving ? 'Menyimpan...' : editingObjectiveId ? 'Simpan perubahan' : 'Simpan capaian'} <Save size={15}/></button></div></div>
           </form>
         </div>, document.body
@@ -1268,7 +1278,7 @@ function App() {
       return <section className="content-panel objectives-page">
         <div className="objectives-hero"><div className="objectives-hero-copy"><span className="eyebrow">PETA CAPAIAN BELAJAR</span><h2>Capaian Pembelajaran <span className="menu-title-icon"><Target size={23}/></span></h2><p>{isAdmin ? 'Kelola kemampuan yang akan dicapai siswa selama pembelajaran.' : 'Lihat kemampuan yang akan kamu capai selama belajar.'}</p><div className="objectives-hero-meta"><span><Target size={15}/> {orderedObjectives.length} capaian tersedia</span></div></div><div className="objectives-hero-art"><div className="objectives-orbit orbit-one"/><div className="objectives-orbit orbit-two"/><div className="objectives-target"><Target size={48}/></div><Sparkles className="objectives-spark spark-one" size={20}/><Star className="objectives-spark spark-two" size={16}/></div></div>
         <div className="objectives-section-heading"><div><span className="eyebrow">TARGET PEMBELAJARAN</span><h3>Tujuan Pembelajaran</h3></div><span className="objectives-total-pill">{orderedObjectives.length} capaian</span>{isAdmin&&<button className="primary-btn" type="button" onClick={() => startObjectiveEditor()}><Plus size={16}/> Tambah capaian</button>}</div>
-        {orderedObjectives.length ? <div className="objective-outcomes-grid">{orderedObjectives.map((item,index)=><article className="objective-outcome-card" key={item.id}><span className="objective-number">{String(index+1).padStart(2,'0')}</span><div className="objective-item-copy"><span className="objective-item-label">{index===0 ? 'CAPAIAN PEMBELAJARAN' : 'TUJUAN PEMBELAJARAN'}</span><p>{item.objective}</p></div>{isAdmin&&<div className="objective-actions"><button type="button" className="icon-btn" title="Edit capaian" aria-label="Edit capaian" onClick={() => startObjectiveEditor(item)}><Pencil size={15}/></button><button type="button" className="icon-btn danger" title="Hapus capaian" aria-label="Hapus capaian" onClick={() => deleteObjective(item)}><Trash2 size={15}/></button></div>}</article>)}</div> : <div className="objectives-empty"><span><Target size={30}/></span><b>Belum ada capaian pembelajaran</b><p>{isAdmin ? 'Tambahkan capaian pertama melalui tombol di atas.' : 'Guru belum menambahkan capaian pembelajaran.'}</p></div>}
+        <div className="objective-outcomes-grid">{[{type:'capaian',title:'Capaian Pembelajaran'},{type:'tujuan',title:'Tujuan Pembelajaran'}].map(group=>{const rows=orderedObjectives.filter(item=>(item.objective_type||'capaian')===group.type);return <section className="objective-type-column" key={group.type}><h3>{group.title}</h3><div className="objective-type-items">{rows.map((item,index)=><article className="objective-outcome-card" key={item.id}><span className="objective-number">{String(index+1).padStart(2,'0')}</span><div className="objective-item-copy"><span className="objective-item-label">{group.title.toUpperCase()}</span><p>{item.objective}</p></div>{isAdmin&&<div className="objective-actions"><button type="button" className="icon-btn" title="Edit" aria-label="Edit" onClick={() => startObjectiveEditor(item)}><Pencil size={15}/></button><button type="button" className="icon-btn danger" title="Hapus" aria-label="Hapus" onClick={() => deleteObjective(item)}><Trash2 size={15}/></button></div>}</article>)}{!rows.length&&<div className="objective-type-empty">{isAdmin?`Tambahkan ${group.title.toLowerCase()} melalui tombol di atas.`:`Belum ada ${group.title.toLowerCase()} yang ditambahkan.`}</div>}</div></section>})}</div>
         {objectiveModal}
       </section>
     }
