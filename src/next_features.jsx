@@ -64,7 +64,7 @@ export default function NextFeatures({ active, isAdmin, currentUserId, userName,
       if(item.read_at) group.read_count+=1
       groups.set(key,group)
     })
-    return [...groups.values()].sort((a,b)=>(Date.parse(b.created_at)||0)-(Date.parse(a.created_at)||0)||String(b.id).localeCompare(String(a.id)))
+    return [...groups.values()].sort((a,b)=>{const delta=(Date.parse(b.created_at)||0)-(Date.parse(a.created_at)||0);return delta||String(b.created_at||'').localeCompare(String(a.created_at||''))||String(b.id).localeCompare(String(a.id))})
   },[isAdmin,myNotices])
   const reportRows=isAdmin ? students : [{id:currentUserId,full_name:userName}]
 

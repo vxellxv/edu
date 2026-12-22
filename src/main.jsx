@@ -293,7 +293,7 @@ function App() {
         persisted: true
       }))
     }
-    return items.sort((a,b) => (Date.parse(b.date) || 0) - (Date.parse(a.date) || 0) || String(b.id).localeCompare(String(a.id))).slice(0, 30)
+    return items.sort((a,b) => { const delta=(Date.parse(b.date)||0)-(Date.parse(a.date)||0); return delta || String(b.date||'').localeCompare(String(a.date||'')) || String(b.id).localeCompare(String(a.id)) }).slice(0, 30)
   }, [role, reflections, assignmentSubmissions, lkpdSubmissions, adminAttempts, materials, videoLessons, assignments, currentUserId, attempts, notificationRows])
 
   async function openNotification(item) {
