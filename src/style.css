@@ -1707,3 +1707,41 @@ html:has(.editor-modal-backdrop){overflow:hidden}
 .objective-type-items{display:grid;gap:12px}
 .objective-type-empty{border:1px dashed #ded6ee;border-radius:14px;padding:18px;color:#8b83a4;font-size:13px;line-height:1.5}
 @media(max-width:700px){.objective-outcomes-grid{grid-template-columns:1fr}.objective-type-column{padding:13px}}
+/* Desktop and mobile banner art from the supplied responsive banner pack. */
+.content-panel > .panel-head.menu-hero.menu-hero-materi,
+.content-panel > .panel-head.menu-hero.menu-hero-pembelajaran { background-image:url('./assets/banners-desktop/02-materi.jpg') !important; }
+.content-panel > .panel-head.menu-hero.menu-hero-video { background-image:url('./assets/banners-desktop/03-video-pembelajaran.jpg') !important; }
+.content-panel > .panel-head.menu-hero.menu-hero-contoh { background-image:url('./assets/banners-desktop/04-contoh-teks.jpg') !important; }
+.content-panel > .panel-head.menu-hero.menu-hero-lkpd { background-image:url('./assets/banners-desktop/05-lkpd.jpg') !important; }
+.content-panel > .panel-head.menu-hero.menu-hero-latihan { background-image:url('./assets/banners-desktop/06-latihan-soal.jpg') !important; }
+.content-panel > .panel-head.menu-hero.menu-hero-tugas { background-image:url('./assets/banners-desktop/07-tugas-menulis.jpg') !important; }
+.content-panel > .panel-head.menu-hero.menu-hero-evaluasi { background-image:url('./assets/banners-desktop/08-evaluasi.jpg') !important; }
+.content-panel > .panel-head.menu-hero.menu-hero-refleksi { background-image:url('./assets/banners-desktop/09-refleksi-kerja.jpg') !important; }
+.content-panel > .panel-head.menu-hero.menu-hero-pustaka { background-image:url('./assets/banners-desktop/10-daftar-pustaka.jpg') !important; }
+.content-panel > .panel-head.menu-hero.menu-hero-nilai { background-image:url('./assets/banners-desktop/11-ringkasan-nilai.jpg') !important; }
+.content-panel > .panel-head.menu-hero.menu-hero-laporan { background-image:url('./assets/banners-desktop/12-laporan-kemajuan.jpg') !important; }
+.content-panel > .panel-head.menu-hero.menu-hero-notifikasi { background-image:url('./assets/banners-desktop/13-notifikasi.jpg') !important; }
+.content-panel > .panel-head.menu-hero.menu-hero-akun,
+.content-panel > .panel-head.menu-hero.menu-hero-profil { background-image:url('./assets/banners-desktop/14-dashboard-eduspace.jpg') !important; }
+.objectives-hero { background-image:url('./assets/banners-desktop/01-tujuan-pembelajaran.jpg') !important; }
+.welcome-banner { background-image:url('./assets/banners-desktop/14-dashboard-eduspace.jpg') !important; }
+@media(max-width:700px) {
+  .content-panel > .panel-head.menu-hero { aspect-ratio:16 / 9 !important; }
+  .content-panel > .panel-head.menu-hero.menu-hero-materi,
+  .content-panel > .panel-head.menu-hero.menu-hero-pembelajaran { background-image:url('./assets/banners-mobile/02-materi.jpg') !important; }
+  .content-panel > .panel-head.menu-hero.menu-hero-video { background-image:url('./assets/banners-mobile/03-video-pembelajaran.jpg') !important; }
+  .content-panel > .panel-head.menu-hero.menu-hero-contoh { background-image:url('./assets/banners-mobile/04-contoh-teks.jpg') !important; }
+  .content-panel > .panel-head.menu-hero.menu-hero-lkpd { background-image:url('./assets/banners-mobile/05-lkpd.jpg') !important; }
+  .content-panel > .panel-head.menu-hero.menu-hero-latihan { background-image:url('./assets/banners-mobile/06-latihan-soal.jpg') !important; }
+  .content-panel > .panel-head.menu-hero.menu-hero-tugas { background-image:url('./assets/banners-mobile/07-tugas-menulis.jpg') !important; }
+  .content-panel > .panel-head.menu-hero.menu-hero-evaluasi { background-image:url('./assets/banners-mobile/08-evaluasi.jpg') !important; }
+  .content-panel > .panel-head.menu-hero.menu-hero-refleksi { background-image:url('./assets/banners-mobile/09-refleksi-kerja.jpg') !important; }
+  .content-panel > .panel-head.menu-hero.menu-hero-pustaka { background-image:url('./assets/banners-mobile/10-daftar-pustaka.jpg') !important; }
+  .content-panel > .panel-head.menu-hero.menu-hero-nilai { background-image:url('./assets/banners-mobile/11-ringkasan-nilai.jpg') !important; }
+  .content-panel > .panel-head.menu-hero.menu-hero-laporan { background-image:url('./assets/banners-mobile/12-laporan-kemajuan.jpg') !important; }
+  .content-panel > .panel-head.menu-hero.menu-hero-notifikasi { background-image:url('./assets/banners-mobile/13-notifikasi.jpg') !important; }
+  .content-panel > .panel-head.menu-hero.menu-hero-akun,
+  .content-panel > .panel-head.menu-hero.menu-hero-profil { background-image:url('./assets/banners-mobile/14-dashboard-eduspace.jpg') !important; }
+  .objectives-hero { aspect-ratio:16 / 9 !important; background-image:url('./assets/banners-mobile/01-tujuan-pembelajaran.jpg') !important; }
+  .welcome-banner { aspect-ratio:16 / 9 !important; height:auto !important; min-height:0 !important; background-image:url('./assets/banners-mobile/14-dashboard-eduspace.jpg') !important; }
+}
